@@ -83,3 +83,6 @@ body.apc-quick-check-page{margin:0}
 .apc-v2.apc-quick-check-page :is(.button.primary, .apc-site-header a[href='/go/first-step-call']){background:#0E7490 !important;border-color:#0E7490 !important;color:#FFFFFF !important;box-shadow:none}
 .apc-v2.apc-quick-check-page :is(.button.primary, .apc-site-header a[href='/go/first-step-call']):hover{background:#0B5E75 !important}
 .form-panel{padding:0;border:0;background:transparent;box-shadow:none}
+
+/* Audit 30 Nov 2026: one goal on this page, so the header call button stays out of the way. The call link under the form remains. */
+.apc-quick-check-page .apc-shell-start { display: none; }

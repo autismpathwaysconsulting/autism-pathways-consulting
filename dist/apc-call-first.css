@@ -206,7 +206,7 @@ html:not(.cf-js) .apc-call-first .cf-pause { display: none; }
 .apc-call-first .cf-rise-1 { animation-delay: 60ms; }
 .apc-call-first .cf-rise-2 { animation-delay: 120ms; }
 .apc-call-first .cf-rise-3 { animation-delay: 180ms; }
-@keyframes cf-rise { from { transform: translateY(22px); opacity: .01; } }
+@keyframes cf-rise { from { transform: translateY(12px); } }
 
 /* Bands */
 .apc-call-first .cf-band { padding-block: 104px; text-align: center; }
