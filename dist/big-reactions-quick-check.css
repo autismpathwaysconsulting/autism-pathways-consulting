@@ -85,4 +85,4 @@ body.apc-quick-check-page{margin:0}
 .form-panel{padding:0;border:0;background:transparent;box-shadow:none}
 
 /* Audit 30 Nov 2026: one goal on this page, so the header call button stays out of the way. The call link under the form remains. */
-.apc-quick-check-page .apc-shell-start { display: none; }
+.apc-quick-check-page:has(#get-the-check) .apc-shell-start { display: none; }
