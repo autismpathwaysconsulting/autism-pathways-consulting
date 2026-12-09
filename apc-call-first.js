@@ -12,11 +12,19 @@
     pause.setAttribute("aria-label", word + " the moving headline and photo captions");
   });
 
-  // Phone bar: appears once the hero has scrolled off the top of the screen.
-  var bar = document.querySelector(".cf-bar");
-  new IntersectionObserver(function (entries) {
-    bar.classList.toggle("cf-show", entries[0].boundingClientRect.bottom < 0);
-  }).observe(hero);
+  // Phone bar: appears once the hero has scrolled off the top, and steps aside while the final
+  // call card is on screen, so two identical buttons never stack.
+  var bar = document.querySelector(".cf-bar"), finalCard = document.querySelector(".cf-final");
+  var heroGone = false, finalSeen = false;
+  var barObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target === hero) heroGone = e.boundingClientRect.bottom < 0;
+      else finalSeen = e.isIntersecting;
+    });
+    bar.classList.toggle("cf-show", heroGone && !finalSeen);
+  });
+  barObserver.observe(hero);
+  if (finalCard) barObserver.observe(finalCard);
 
   // Programme: one step lit at a time, only while the section is on screen, so the dimmed steps
   // are never what a reader lands on. Reduced motion keeps the fade but drops the movement.
