@@ -21,7 +21,7 @@ class LinksPage(unittest.TestCase):
 
     def test_buttons_in_order(self):
         hrefs = re.findall(r'<a class="card[^"]*" href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/go/first-step-call", "/go/guide", "/go/calm", "/schools"])
+        self.assertEqual(hrefs, ["/go/first-step-call", "/go/guide", "/go/toolkit"])
 
     def test_no_prices_on_the_page(self):
         self.assertIsNone(re.search(r"RM ?\d|S\$ ?\d|USD ?\d", self.html))

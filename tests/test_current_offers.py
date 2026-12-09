@@ -22,11 +22,8 @@ DROPPED_OFFERS = re.compile(
 
 UNAPPROVED_PAYMENT = re.compile(r"paypal|stripe|crypto", re.I)
 
-PRICES = {
-    "parents.html": ["RM37", "RM57"],
-    # schools.html: no prices on the page since 11 Nov 2026; schools ask for a quote
-    "teacher-talk.html": ["RM897", "RM797", "S$297", "USD 197"],
-}
+# No prices on any APC page (CJ, 9 Dec 2026); fees are shared on the call or on request.
+PRICED_PAGES = ["parents.html", "schools.html", "teacher-talk.html", "index.html", "links.html"]
 
 
 def public_pages():
@@ -68,11 +65,10 @@ class CurrentOffers(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertIn(PAYMENT_LINE, re.sub(r"\s+", " ", self.pages[name]))
 
-    def test_approved_prices(self):
-        for name, prices in PRICES.items():
-            for price in prices:
-                with self.subTest(page=name, price=price):
-                    self.assertIn(price, self.pages[name])
+    def test_no_public_prices(self):
+        for name in PRICED_PAGES:
+            with self.subTest(page=name):
+                self.assertIsNone(re.search(r"RM ?\d|S\$ ?\d|USD ?\d", (ROOT / name).read_text(encoding="utf-8")))
 
     def test_parents_keeps_the_free_first_step_call(self):
         self.assertIn('href="/go/first-step-call"', self.pages["parents.html"])
@@ -82,7 +78,7 @@ class CurrentOffers(unittest.TestCase):
         for name, html in self.pages.items():
             if 'class="apc-shell-start"' in html:
                 with self.subTest(page=name):
-                    self.assertRegex(html, r'<a class="apc-shell-start" href="/go/first-step-call"><span class="apc-cta-long">Book a free call</span><span class="apc-cta-short">Free call</span></a>')
+                    self.assertRegex(html, r'<a class="apc-shell-start" href="/go/first-step-call"><span class="apc-cta-long">Book my free 15-minute call</span><span class="apc-cta-short">Free call</span></a>')
 
 
 if __name__ == "__main__":
