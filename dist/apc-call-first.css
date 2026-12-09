@@ -209,6 +209,7 @@ html:not(.cf-js) .apc-call-first .cf-pause { display: none; }
 @keyframes cf-rise { from { transform: translateY(22px); opacity: .01; } }
 
 /* Bands */
+.apc-call-first .cf-nowrap { white-space: nowrap; }
 .apc-call-first .cf-band { padding-block: 104px; text-align: center; }
 .apc-call-first .cf-side { margin-top: 14px !important; font-size: 1rem; color: var(--cf-teal); font-weight: 600; }
 @media (max-width: 700px) { .apc-call-first .cf-band { padding-block: 72px; } }
@@ -345,6 +346,13 @@ html:not(.cf-js) .apc-call-first .cf-pause { display: none; }
   .apc-call-first .cf-bar p { margin: 0; color: var(--cf-muted); font-size: .9375rem; line-height: 1.3; }
   .apc-call-first .cf-bar b { display: block; color: var(--cf-ink); font-size: 1rem; font-weight: 600; }
   .apc-call-first .cf-bar .cf-btn { min-height: 46px; padding: 4px 4px 4px 18px; }
+  /* Design pass 10 Dec 2026: the bar is the button alone, so its words never squeeze onto 4 lines */
+  .apc-call-first .cf-bar { justify-content: center; padding: 8px; }
+  .apc-call-first .cf-bar p { display: none; }
+  .apc-call-first .cf-bar .cf-btn { flex: 1; justify-content: center; }
+  /* The band already has side padding; a second inset left the call card text about 230px wide */
+  .apc-call-first :is(#on-the-call, #home-support) .cf-wrap { width: 100%; }
+  .apc-call-first .cf-callcard { padding-inline: 20px; }
   /* Room under the footer so the bar never covers its last lines */
   .apc-call-first > footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 }
