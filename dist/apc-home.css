@@ -83,9 +83,6 @@ html body.apc-home2 #main-content .h-faq li::before { content: ""; position: abs
 html body.apc-home2 .h-bar { display: none; }
 @media (max-width: 700px) {
   html body.apc-home2 #main-content .h-cta a.h-btn { width: 100%; padding-inline: 16px; }
-  html body.apc-home2 #main-content .h-swipe { grid-auto-flow: column; grid-auto-columns: 85%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; overscroll-behavior-x: contain; }
-  html body.apc-home2 #main-content .h-swipe { align-items: start; }
-  html body.apc-home2 #main-content .h-swipe > .h-card { scroll-snap-align: start; }
   html body.apc-home2 .h-bar { position: fixed; z-index: 190; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: block; transition: transform 400ms ease, visibility 400ms; }
   html body.apc-home2 .h-bar a.h-btn { width: 100%; box-shadow: 0 8px 24px rgba(31, 41, 55, .18); }
   html.h-js body.apc-home2 .h-bar:not(.h-show) { transform: translateY(160%); visibility: hidden; }
