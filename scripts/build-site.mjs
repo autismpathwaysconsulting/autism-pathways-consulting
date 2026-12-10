@@ -130,6 +130,8 @@ export const PUBLIC_FILES = Object.freeze([
   "apc-navigation.css",
   "apc-call-first.css",
   "apc-call-first.js",
+  "apc-home.css",
+  "apc-home.js",
   "apc-logo-clear.webp",
   "apc-audience-pages.css",
   "blog.html",

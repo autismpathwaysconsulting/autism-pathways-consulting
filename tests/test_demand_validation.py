@@ -7,15 +7,18 @@ class DemandValidationTests(unittest.TestCase):
  def test_home_is_call_first(self):
   s=(R/'index.html').read_text();hero=s.split('id="home"')[1].split('</section>')[0]
   self.assertIn('Same meltdown, every day?',hero)
-  self.assertIn('Talk it through with CJ and leave with one step to try this week. Free, 15 minutes, online.',hero)
+  # Homepage rebuild (CJ, 10 Dec 2026): proof line under the headline, one Book button per section
+  self.assertIn('I’ve helped 18 families with children like yours since 2016.',hero)
+  self.assertIn('Free · Online · Camera off is fine',hero)
   self.assertEqual(hero.count('href="/go/first-step-call">Book my free 15-minute call'),1)
-  self.assertEqual(s.count('<section '),5)
+  self.assertEqual(s.count('<section '),6)
+  self.assertEqual(s.count('<a class="h-btn" href="/go/first-step-call">Book my free 15-minute call</a>'),6)
   self.assertNotIn('data-reveal',s)
   self.assertNotIn('data-cal-inline',s)
-  self.assertIn('class="cf-bar"><p><b>Free 15-minute call</b>',s)
-  for text in ['Tell CJ the moment','Get one step to try','Hear which option fits','4 online sessions over 10 to 12 weeks','My child already sees an OT and a speech therapist. Can you help?','We know what to do when it slips','Parent-reported. Every family is different.','CJ confirms fit first, then shares fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
+  self.assertIn('class="h-bar"',s)
+  for text in ['Tell CJ the moment','Get one step to try','Hear which option fits','Meltdowns right after school','4 online sessions over 10 to 12 weeks','My child already sees an OT and a speech therapist. Can you help?','Home Plan and Team Coordination','APC works with you, not instead of the therapists your child is already seeing.','Parent-reported. Every family is different.','CJ confirms fit first, then shares fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
   # No price on the call-first home page
-  for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
+  for text in ['RM1,250','RM710','RM530','extra sessions, then a full refund','RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
   for page in ['index.html','parents.html','pay/index.html','terms.html']:
    s=(R/page).read_text()

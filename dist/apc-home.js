@@ -1,0 +1,16 @@
+// Home page: the phone call bar shows only while no section Book button is on screen,
+// so a parent never sees two call buttons at once (CJ, 10 Dec 2026).
+(function () {
+  var bar = document.querySelector(".h-bar");
+  if (!bar || !("IntersectionObserver" in window)) { document.documentElement.classList.remove("h-js"); return; }
+  var seen = [];
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var i = seen.indexOf(e.target);
+      if (e.isIntersecting && i < 0) seen.push(e.target);
+      if (!e.isIntersecting && i > -1) seen.splice(i, 1);
+    });
+    bar.classList.toggle("h-show", seen.length === 0);
+  });
+  [].forEach.call(document.querySelectorAll("main a.h-btn"), function (b) { observer.observe(b); });
+})();

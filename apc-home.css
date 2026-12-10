@@ -1,0 +1,115 @@
+/* Home page, Apple-style rebuild (CJ, 10 Dec 2026).
+   White and cream sections, charcoal text, deep blue-teal #0E7490 only on Book buttons and links.
+   Spacing uses 16 / 32 / 64 px (96 px between sections on desktop). Two heading sizes.
+   #main-content scopes every rule above the shared site layers, which use !important. */
+html body.apc-home2 { margin: 0; background: #FFFFFF; }
+html body.apc-home2 #main-content { color: #1F2937; }
+html body.apc-home2 mainmain#main-content > section.h-sec { box-sizing: border-box; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 64px 20px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; text-align: center; }
+html body.apc-home2 main#main-content > section.h-white { background: #FFFFFF !important; }
+html body.apc-home2 main#main-content > section.h-cream { background: #FFF9F1 !important; }
+html body.apc-home2 #main-content .h-wrap { max-width: 1120px; margin: 0 auto; }
+html body.apc-home2 #main-content :is(h1, h2) { margin: 0 auto !important; max-width: 20ch; color: #1F2937 !important; font-family: Outfit, system-ui, sans-serif; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem) !important; line-height: 1.1 !important; font-weight: 700; letter-spacing: -0.015em; text-align: center; }
+html body.apc-home2 #main-content h3 { margin: 0 !important; color: #1F2937 !important; font-family: Outfit, system-ui, sans-serif; font-size: 1.25rem !important; line-height: 1.3 !important; font-weight: 600; }
+html body.apc-home2 #main-content :is(p, li, summary, blockquote, figcaption) { font-size: 18px !important; line-height: 1.6 !important; color: #1F2937; max-width: none; }
+html body.apc-home2 #main-content p { margin: 0 !important; }
+html body.apc-home2 #main-content ul, html body.apc-home2 #main-content ol { margin: 0; padding: 0; list-style: none; }
+html body.apc-home2 #main-content img { border-radius: 24px !important; box-shadow: none !important; }
+html body.apc-home2 #main-content .h-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html body.apc-home2 #main-content .h-nowrap { white-space: nowrap; }
+
+/* Links and the one button */
+html body.apc-home2 #main-content a.h-link { color: #0E7490 !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+html body.apc-home2 #main-content .h-cta { margin-top: 32px !important; text-align: center; }
+html body.apc-home2 a.h-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 32px; border-radius: 999px; background: #0E7490 !important; color: #FFFFFF !important; font-family: Outfit, system-ui, sans-serif; font-size: 18px !important; font-weight: 700; line-height: 1.2; text-decoration: none !important; transition: background-color 160ms ease, transform 120ms ease; }
+html body.apc-home2 a.h-btn:hover { background: #0B5E75 !important; }
+html body.apc-home2 a.h-btn:active { transform: scale(.97); }
+html body.apc-home2 a.h-btn:focus-visible, html body.apc-home2 a.h-link:focus-visible { outline: 3px solid #1F2937; outline-offset: 3px; }
+html body.apc-home2 #main-content .h-small { margin-top: 16px !important; font-size: 16px !important; color: #4B5563 !important; }
+html body.apc-home2 #main-content .h-small + .h-small { margin-top: 8px !important; }
+html body.apc-home2 #main-content .h-lede { margin: 16px auto 0 !important; max-width: 34ch; font-size: 20px !important; color: #374151 !important; }
+html body.apc-home2 #main-content .h-note { margin: 32px auto 0 !important; max-width: 52ch; font-size: 16px !important; color: #4B5563 !important; }
+
+/* Hero: text then photo on phones, side by side on desktop */
+html body.apc-home2 #main-content .h-hero-grid { display: grid; gap: 32px; justify-items: center; }
+html body.apc-home2 #main-content .h-photo { margin: 0; max-width: 420px; width: 100%; }
+html body.apc-home2 #main-content .h-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 35%; }
+html body.apc-home2 #main-content .h-photo figcaption { margin-top: 16px; font-size: 16px !important; color: #4B5563; }
+html body.apc-home2 #main-content .h-rot { display: grid; justify-items: center; }
+html body.apc-home2 #main-content .h-rot > span { grid-area: 1 / 1; opacity: 0; animation: h-word 12s infinite; }
+html body.apc-home2 #main-content .h-rot > span:nth-child(1) { animation-delay: 0s; }
+html body.apc-home2 #main-content .h-rot > span:nth-child(2) { animation-delay: 3s; }
+html body.apc-home2 #main-content .h-rot > span:nth-child(3) { animation-delay: 6s; }
+html body.apc-home2 #main-content .h-rot > span:nth-child(4) { animation-delay: 9s; }
+@keyframes h-word { 0% { opacity: 0; } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html body.apc-home2 #main-content .h-rot > span { animation: none !important; }
+  html body.apc-home2 #main-content .h-rot > span:first-child { opacity: 1; }
+  html body.apc-home2 a.h-btn { transition: none; }
+}
+
+/* Children like yours, and the call steps: three equal items, no boxes */
+html body.apc-home2 #main-content .h-three { display: grid; gap: 32px; margin: 32px auto 0 !important; max-width: 960px; }
+html body.apc-home2 #main-content .h-three > li { margin: 0; font-size: 20px !important; font-weight: 600; }
+html body.apc-home2 #main-content .h-steps > li { font-weight: 400; }
+html body.apc-home2 #main-content .h-steps p { margin-top: 8px !important; color: #4B5563 !important; }
+html body.apc-home2 #main-content .h-quotes { display: grid; gap: 32px; margin: 64px auto 0; max-width: 960px; }
+html body.apc-home2 #main-content .h-quote { margin: 0; }
+html body.apc-home2 #main-content .h-quote blockquote { margin: 0; padding: 0; border: 0; font-family: Outfit, system-ui, sans-serif; font-size: 20px !important; line-height: 1.5 !important; }
+html body.apc-home2 #main-content .h-quote figcaption { margin-top: 16px; font-size: 16px !important; color: #4B5563; }
+
+/* Two ways to work with CJ */
+html body.apc-home2 #main-content .h-two { display: grid; gap: 64px; margin: 32px auto 0; max-width: 960px; text-align: left; }
+html body.apc-home2 #main-content .h-for { margin-top: 8px !important; color: #4B5563 !important; }
+html body.apc-home2 #main-content .h-way ul { margin-top: 16px !important; }
+html body.apc-home2 #main-content .h-way li { padding: 8px 0 8px 20px; position: relative; }
+html body.apc-home2 #main-content .h-way li::before { content: ""; position: absolute; left: 0; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: #1F2937; }
+html body.apc-home2 #main-content .h-promise { margin: 64px auto 0; max-width: 640px; }
+html body.apc-home2 #main-content .h-promise h3 + p { margin-top: 16px !important; }
+html body.apc-home2 #main-content .h-promise p + p { margin-top: 8px !important; }
+
+/* Questions */
+html body.apc-home2 #main-content .h-faq { margin: 32px auto 0; max-width: 760px; text-align: left; }
+html body.apc-home2 #main-content .h-faq details { padding: 16px 0; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body.apc-home2 #main-content .h-faq summary { display: flex; justify-content: space-between; gap: 16px; min-height: 44px; align-items: center; font-weight: 600; cursor: pointer; list-style: none; }
+html body.apc-home2 #main-content .h-faq summary::-webkit-details-marker { display: none; }
+html body.apc-home2 #main-content .h-faq summary::after { content: "+"; flex: none; color: #0E7490; font-size: 24px; line-height: 1; }
+html body.apc-home2 #main-content .h-faq details[open] summary::after { content: "–"; }
+html body.apc-home2 #main-content .h-faq details > :not(summary) { margin-top: 16px !important; }
+html body.apc-home2 #main-content .h-faq li { padding: 4px 0 4px 20px; position: relative; }
+html body.apc-home2 #main-content .h-faq li::before { content: ""; position: absolute; left: 0; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: #1F2937; }
+
+/* Phone call bar: only while no section button is on screen (apc-home.js); without the script it stays put */
+html body.apc-home2 .h-bar { display: none; }
+
+@media (max-width: 700px) {
+  html body.apc-home2 .h-cta a.h-btn { width: 100%; padding-inline: 16px; }
+  html body.apc-home2 .h-bar { position: fixed; z-index: 190; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: block; transition: transform 400ms ease, visibility 400ms; }
+  html body.apc-home2 .h-bar a.h-btn { width: 100%; box-shadow: 0 8px 24px rgba(31, 41, 55, .18); }
+  html.h-js body.apc-home2 .h-bar:not(.h-show) { transform: translateY(160%); visibility: hidden; }
+  html body.apc-home2 > footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (min-width: 701px) {
+  html body.apc-home2 #main-content .h-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body.apc-home2 #main-content .h-quotes { grid-template-columns: 1fr 1.6fr 1fr; align-items: start; }
+  html body.apc-home2 #main-content .h-two { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  html body.apc-home2 main#main-content > section.h-sec { padding: 96px 32px !important; }
+  html body.apc-home2 #main-content .h-hero-grid { grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; align-items: center; justify-items: start; text-align: left; }
+  html body.apc-home2 #main-content .h-hero-text :is(h1, .h-lede) { margin-left: 0 !important; text-align: left; }
+  html body.apc-home2 #main-content .h-hero-text .h-rot { justify-items: start; }
+  html body.apc-home2 #main-content .h-hero-text :is(.h-cta, .h-small) { text-align: left; }
+  html body.apc-home2 #main-content .h-photo { max-width: 460px; }
+  html body.apc-home2 #main-content .h-photo img { aspect-ratio: 1; }
+}
+
+/* Two ids so the section frame beats the older shared section rules */
+html body.apc-home2 main#main-content#main-content > section.h-sec { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 64px 20px !important; border: 0 !important; border-radius: 0 !important; }
+html body.apc-home2 #main-content :is(.h-lede, .h-small, .h-note, .h-cta, .h-three li, .h-three p, .h-quote, .h-quote blockquote, .h-quote figcaption, .h-photo figcaption) { text-align: center !important; }
+html body.apc-home2 #main-content :is(.h-three, .h-quotes) { justify-items: center; }
+@media (min-width: 900px) {
+  html body.apc-home2 main#main-content#main-content > section.h-sec { padding: 96px 32px !important; }
+  html body.apc-home2 #main-content .h-hero-text :is(.h-lede, .h-small, .h-cta) { text-align: left !important; }
+}
+html body.apc-home2 main#main-content#main-content { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+html body.apc-home2 #main-content .h-promise { text-align: center; }
