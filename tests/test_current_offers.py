@@ -78,7 +78,7 @@ class CurrentOffers(unittest.TestCase):
         for name, html in self.pages.items():
             if 'class="apc-shell-start"' in html:
                 with self.subTest(page=name):
-                    self.assertRegex(html, r'<a class="apc-shell-start" href="/go/first-step-call"><span class="apc-cta-long">Book my free 15-minute call</span><span class="apc-cta-short">Free call</span></a>')
+                    self.assertRegex(html, r'<a class="apc-shell-start" href="/go/first-step-call"><span class="apc-cta-long">Free 15-min call</span><span class="apc-cta-short">Free 15-min call</span></a>')
 
 
 if __name__ == "__main__":

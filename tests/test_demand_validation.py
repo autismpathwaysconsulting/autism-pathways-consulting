@@ -8,15 +8,15 @@ class DemandValidationTests(unittest.TestCase):
   s=(R/'index.html').read_text();hero=s.split('id="home"')[1].split('</section>')[0]
   self.assertIn('Same meltdown, every day?',hero)
   # Homepage rebuild (CJ, 10 Dec 2026): proof line under the headline, one Book button per section
-  self.assertIn('I’ve helped 18 families with children like yours since 2016.',hero)
-  self.assertIn('Free · Online · Camera off is fine',hero)
-  self.assertEqual(hero.count('href="/go/first-step-call">Book my free 15-minute call'),1)
+  self.assertIn('18 families helped since 2016',hero)
+  self.assertIn('On Google Meet</span> · <span class="h-nowrap">Camera off is fine</span> · <span class="h-nowrap">Nothing to pay',hero)
+  self.assertEqual(hero.count('href="/go/first-step-call">Get one step to try: <span class="h-nowrap">free 15-min call'),1)
   self.assertEqual(s.count('<section '),6)
-  self.assertEqual(s.count('<a class="h-btn" href="/go/first-step-call">Book my free 15-minute call</a>'),6)
+  self.assertEqual(s.count('<a class="h-btn" href="/go/first-step-call">Get one step to try: <span class="h-nowrap">free 15-min call</span></a>'),6)
   self.assertNotIn('data-reveal',s)
   self.assertNotIn('data-cal-inline',s)
   self.assertIn('class="h-bar"',s)
-  for text in ['Tell CJ the moment','Get one step to try','Hear which option fits','Meltdowns right after school','4 online sessions over 10 to 12 weeks','My child already sees an OT and a speech therapist. Can you help?','Home Plan and Team Coordination','APC works with you, not instead of the therapists your child is already seeing.','Parent-reported. Every family is different.','CJ confirms fit first, then shares fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
+  for text in ['Tell me one hard moment','We look at what may be behind it','You leave with one step to try','Meltdowns after school','4 online sessions over 10 to 12 weeks','My child already sees an OT and a speech therapist. Can you help?','Home Plan and Team Coordination','APC works with you, not instead of the therapists your child is already seeing.','Parent-reported. Every family is different.','CJ confirms fit first, then shares fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
   # No price on the call-first home page
   for text in ['RM1,250','RM710','RM530','extra sessions, then a full refund','RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):

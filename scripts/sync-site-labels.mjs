@@ -9,7 +9,7 @@ const toggle=`<button class="apc-nav-toggle" type="button" aria-expanded="false"
 const nav=`<nav class="apc-shell-nav" id="apc-primary-nav" aria-label="Primary navigation">${links(config.primary)}${config.resources.length?`<details class="apc-nav-dropdown"><summary>Resources</summary><div class="apc-dropdown-panel">${links(config.resources)}</div></details>`:''}${links([config.contact])}</nav>`;
 const [ctaHref,ctaLabel]=config.cta;
 // Phones show the short label; the hidden one is display:none, so the accessible name always matches what is on screen.
-const cta=current=>`<a class="apc-shell-start" href="${ctaHref}"${current?' aria-current="page"':''}><span class="apc-cta-long">${ctaLabel}</span><span class="apc-cta-short">Free call</span></a>`;
+const cta=current=>`<a class="apc-shell-start" href="${ctaHref}"${current?' aria-current="page"':''}><span class="apc-cta-long">${ctaLabel}</span><span class="apc-cta-short">${ctaLabel}</span></a>`;
 const [legal,scope]=config.footer;
 // The footer keeps every audience page and the free Quick Check, whatever the header menu shows.
 const pages=[['/about','About CJ'],['/parents','For Parents'],['/schools','For Centres and Schools'],['/teacher-talk','Teacher Talk'],['/resources','Resources']];
