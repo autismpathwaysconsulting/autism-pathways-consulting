@@ -38,7 +38,7 @@ class DemandValidationTests(unittest.TestCase):
   for i in ['pattern-finder','pattern-session']:self.assertIn('<section hidden class="demand-section" id="'+i+'"',s)
   ids=[s.index('id="'+i+'"') for i in ['home-support','quick-check','pattern-finder','pattern-session','parent-questions','first-step-call']]
   self.assertEqual(ids,sorted(ids))
-  for text in ['On Etsy','Live online group','Coming soon. Dates go to Quick Check email subscribers first.','Fees are shared privately, before you decide. Nothing is paid before your first session.','4 online sessions over 10 to 12 weeks','Book a free call',PAY]:self.assertIn(text,s)
+  for text in ['On Etsy','Live online group','Coming soon. Dates go to Quick Check email subscribers first.','Fees are shared privately, before you decide. Nothing is paid before your first session.','4 online sessions over 10 to 12 weeks','Get one step to try: free 15-min call',PAY]:self.assertIn(text,s)
   promises=s[s.index('class="parent-promises"'):s.index('id="pattern-finder"')]
   for text in ['What you can count on','Every session','Ends with a one-page plan','48 hours','Your written plan after the last session','7 days','To tell CJ session 1 is not right, and pay nothing']:self.assertIn(text,promises)
   # Full inclusions live in one FAQ answer (CJ, 11 Nov 2026: the long lists looked messy)

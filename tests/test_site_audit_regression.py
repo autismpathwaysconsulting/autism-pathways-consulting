@@ -33,7 +33,7 @@ class SiteAuditRegression(unittest.TestCase):
         closing = read("blog.html").split('id="apply-an-idea"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("coming soon", closing)
         self.assertNotIn("calm.autismpathwaysconsulting.com", closing)
-        self.assertIn('<a class="audience-primary" href="/go/first-step-call">Book a free call</a>', closing)
+        self.assertIn('<a class="audience-primary" href="/go/first-step-call">Get one step to try: free 15-min call</a>', closing)
         self.assertEqual(closing.count('class="audience-primary"'), 1)
         self.assertIn("The call is a fit check, not a consultation or assessment.", closing)
         self.assertIn('id="pattern-session"', read("parents.html"))
