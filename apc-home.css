@@ -101,6 +101,15 @@ html body.apc-home2 .h-bar { display: none; }
   html body.apc-home2 #main-content .h-photo { max-width: 460px; }
   html body.apc-home2 #main-content .h-photo img { aspect-ratio: 1; }
 }
-@media (max-width: 360px) {
-  html body.apc-home2 .apc-site-header a.apc-shell-start { padding: 8px 12px !important; font-size: 14px !important; }
+/* Phones: the phone bar carries the call button, so the header drops its copy and stays one row. */
+@media (max-width: 760px) {
+  html body.apc-home2 .apc-site-header a.apc-shell-start { display: none !important; }
+  html body.apc-home2 .h-bar a.h-btn { padding: 16px !important; font-size: 18px !important; line-height: 24px !important; }
 }
+/* Panel and council, 10 Dec: the reassurance reads at body size in ink, and CJ's face sits beside the proof line above the button on phones. */
+html body.apc-home2 #main-content .h-assure { font-size: 18px !important; color: #1F2937 !important; }
+html body.apc-home2 #main-content .h-proof { margin: 16px auto 0 !important; }
+html body.apc-home2 #main-content .h-avatar { display: inline-block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 8px; }
+@media (min-width: 900px) { html body.apc-home2 #main-content .h-avatar { display: none; } }
+@media (max-width: 899px) { html body.apc-home2 #main-content .h-photo { display: none; } }
+@media (max-width: 760px) { html body.apc-home2 #main-content { padding-bottom: 88px; } }

@@ -234,7 +234,7 @@ function sectionLabel(target, index) {
 }
 
 const isApcPage = document.body.classList.contains("apc-v2");
-const isHomePage = document.body.classList.contains("apc-home-page");
+const isHomePage = document.body.classList.contains("apc-home-page") || document.body.classList.contains("apc-home2");
 let sitewideTargets = [];
 
 if (isApcPage) {

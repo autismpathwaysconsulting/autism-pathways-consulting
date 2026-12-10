@@ -4,6 +4,7 @@
   var bar = document.querySelector(".h-bar");
   if (!bar || !("IntersectionObserver" in window)) { document.documentElement.classList.remove("h-js"); return; }
   var seen = [];
+  var header = document.querySelector(".apc-site-header");
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var i = seen.indexOf(e.target);
@@ -11,6 +12,6 @@
       if (!e.isIntersecting && i > -1) seen.splice(i, 1);
     });
     bar.classList.toggle("h-show", seen.length === 0);
-  });
+  }, { rootMargin: "-" + (header ? header.offsetHeight : 0) + "px 0px 0px 0px" }); // a button hidden under the sticky header does not count
   [].forEach.call(document.querySelectorAll("main a.h-btn"), function (b) { observer.observe(b); });
 })();
