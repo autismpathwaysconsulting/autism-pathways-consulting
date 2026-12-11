@@ -58,7 +58,7 @@ html body.apc-home2 #main-content .h-white .h-card { background: #FFF9F1; }
 html body.apc-home2 #main-content .h-card > img, html body.apc-home2 #main-content .h-ph { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
 html body.apc-home2 #main-content .h-ph { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 16px; background: #F3ECE2; text-align: center; }
 html body.apc-home2 #main-content .h-ph span { font-size: 16px; color: #4B5563; }
-html body.apc-home2 #main-content .h-num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #FFF9F1; color: #1F2937; font-family: Outfit, system-ui, sans-serif; font-size: 20px; font-weight: 700; }
+html body.apc-home2 #main-content .h-num { display: inline-block; min-width: 1.5em; color: #1F2937; font-family: Outfit, system-ui, sans-serif; font-size: 20px; font-weight: 700; }  /* plain number, no circle (CJ rule: no circled step numbers) */
 html body.apc-home2 #main-content .h-quote blockquote { margin: 0; padding: 0; border: 0; font-family: Outfit, system-ui, sans-serif; font-size: 20px !important; line-height: 1.5 !important; }
 html body.apc-home2 #main-content .h-quote figcaption { margin-top: auto; font-size: 16px !important; color: #4B5563; }
 html body.apc-home2 #main-content :is(.h-for, .h-steps p, .h-cards-3 .h-card > p) { color: #374151 !important; }
@@ -118,28 +118,28 @@ html body.apc-home2 #main-content #home-plan .hp-hero { display: grid; gap: 32px
 html body.apc-home2 #main-content #home-plan .hp-hero-text { text-align: center; }
 html body.apc-home2 #main-content #home-plan .hp-photo { margin: 0; }
 html body.apc-home2 #main-content #home-plan .hp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
-html body.apc-home2 #main-content #home-plan .hp-photo figcaption { margin-top: 8px; font-size: 13px; color: #4B5563; text-align: right; }
+html body.apc-home2 #main-content #home-plan .hp-photo figcaption { margin-top: 8px; font-size: 16px; color: #1F2937; text-align: right; }
 html body.apc-home2 #main-content #home-plan .hp-moment { margin: 24px auto 0 !important; max-width: 40ch; font-size: 18px; color: #1F2937; }
 html body.apc-home2 #main-content #home-plan .hp-made-up { margin-top: 8px !important; }
 html body.apc-home2 #main-content #home-plan :is(.hp-who, .hp-group) { text-align: left; }
 html body.apc-home2 #main-content #home-plan .hp-who { max-width: 720px; margin: 48px auto 0; }
 html body.apc-home2 #main-content #home-plan .hp-who ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-html body.apc-home2 #main-content #home-plan .hp-who li { position: relative; padding-left: 28px; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-who li { position: relative; padding-left: 28px; color: #1F2937; }
 html body.apc-home2 #main-content #home-plan .hp-who li::before { content: ""; position: absolute; left: 6px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #1F2937; }
 html body.apc-home2 #main-content #home-plan .hp-how { margin-top: 56px !important; text-align: center; }
 html body.apc-home2 #main-content #home-plan .hp-how-grid { display: grid; gap: 24px; margin-top: 24px; align-items: start; }
 html body.apc-home2 #main-content #home-plan .hp-groups { display: grid; gap: 16px; }
-html body.apc-home2 #main-content #home-plan .hp-group h4 { margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 20px; }
-html body.apc-home2 #main-content #home-plan .hp-group > p { margin: 0 !important; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-group :is(h3, h4) { margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 20px; }
+html body.apc-home2 #main-content #home-plan .hp-group > p { margin: 0 !important; color: #1F2937; }
 html body.apc-home2 #main-content #home-plan .hp-steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 html body.apc-home2 #main-content #home-plan .hp-steps li { display: flex; align-items: center; gap: 16px; }
 html body.apc-home2 #main-content #home-plan .hp-steps .h-num { flex: none; }
-html body.apc-home2 #main-content #home-plan .hp-steps p { margin: 0 !important; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-steps p { margin: 0 !important; color: #1F2937; }
 html body.apc-home2 #main-content #home-plan .hp-about { max-width: 720px; margin: 56px auto 0; flex-direction: row; align-items: center; gap: 24px; }
 html body.apc-home2 #main-content #home-plan .hp-about img { flex: none; width: 96px; height: 96px; aspect-ratio: 1; border-radius: 50% !important; object-fit: cover; }
 html body.apc-home2 #main-content #home-plan .hp-about div { text-align: left; }
-html body.apc-home2 #main-content #home-plan .hp-about h3 { margin: 0 0 8px; }
-html body.apc-home2 #main-content #home-plan .hp-about p { margin: 0 !important; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-about :is(h2, h3) { margin: 0 0 8px; }
+html body.apc-home2 #main-content #home-plan .hp-about p { margin: 0 !important; color: #1F2937; }
 @media (max-width: 599px) { html body.apc-home2 #main-content #home-plan .hp-about { flex-direction: column; } html body.apc-home2 #main-content #home-plan .hp-about div { text-align: center; } }
 @media (min-width: 900px) {
   html body.apc-home2 #main-content #home-plan .hp-hero { grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -150,8 +150,18 @@ html body.apc-home2 #main-content #home-plan .hp-about p { margin: 0 !important;
 /* The floating call bar must not cover the last footer line (the crisis numbers) on phones */
 @media (max-width: 700px) { html body.apc-home2 .apc-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; } }
 /* Pathway Programme (CJ, 11 Dec 2026): two single-level cards, plain lists; small photo credits under stock photos */
-html body.apc-home2 #main-content .pp-credit { margin: -8px 0 0 !important; font-size: 13px !important; color: #4B5563 !important; text-align: right; }
+html body.apc-home2 #main-content .pp-credit { margin: -8px 0 0 !important; font-size: 16px !important; color: #1F2937 !important; text-align: right; }
 html body.apc-home2 #main-content .pp-cards .h-card h3 { margin: 0; }
 html body.apc-home2 #main-content .pp-cards ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-html body.apc-home2 #main-content .pp-cards li { position: relative; padding-left: 28px; color: #374151; }
+html body.apc-home2 #main-content .pp-cards li { position: relative; padding-left: 28px; color: #1F2937; }
 html body.apc-home2 #main-content .pp-cards li::before { content: ""; position: absolute; left: 6px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #1F2937; }
+/* On /home-plan these are h2 for heading order; they keep the h3 look */
+html body.apc-home2 #main-content #home-plan h2.hp-h { margin: 0 0 16px !important; font-size: 1.25rem !important; line-height: 1.3 !important; }
+html body.apc-home2 #main-content #home-plan h2.hp-how { margin-top: 56px !important; }
+html body.apc-home2 #main-content #home-plan .hp-about h2.hp-h { margin: 0 0 8px !important; }
+/* New sections use only the brand ink for text (the shared lede and small-text greys stay elsewhere) */
+html body.apc-home2 #main-content :is(#home-plan, #home-support) :is(.h-lede, .h-small, .h-note) { color: #1F2937 !important; }
+/* Teal is for buttons only in the new sections: text links are ink and underlined */
+html body.apc-home2 #main-content :is(#home-plan, #home-support) a.h-link, html body.apc-home2 #main-content :is(#home-plan, #home-support) a.h-link * { color: #1F2937 !important; text-decoration: underline; text-underline-offset: 3px; }
+html body.apc-home2 #main-content #home-plan .hp-about a.h-link { display: inline-flex; align-items: center; min-height: 44px; }
+html body.apc-home2 #main-content #home-plan h2.hp-h { max-width: none !important; width: 100%; } html body.apc-home2 #main-content #home-plan .hp-who h2.hp-h { text-align: left !important; } html body.apc-home2 #main-content #home-plan h2.hp-how { text-align: center !important; }

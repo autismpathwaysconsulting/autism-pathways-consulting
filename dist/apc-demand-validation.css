@@ -317,3 +317,5 @@ html body.apc-parent-minimal #home-support .pp-lists { display: grid; gap: 24px;
 html body.apc-parent-minimal #home-support .pp-lists h3 { margin: 0 0 12px; }
 html body.apc-parent-minimal #home-support .pp-lists ul { display: grid; gap: 10px; margin: 0; padding-left: 20px; }
 @media (min-width: 760px) { html body.apc-parent-minimal #home-support .pp-lists { grid-template-columns: 1fr 1fr; } }
+html body.apc-parent-minimal #home-support .parent-small { color: #1F2937 !important; }
+html body.apc-parent-minimal #home-support .parent-small a { color: #1F2937 !important; text-decoration: underline; text-underline-offset: 3px; }
