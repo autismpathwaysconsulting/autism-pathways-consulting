@@ -113,9 +113,39 @@ html body.apc-home2 #main-content .h-avatar { display: inline-block; width: 48px
 @media (min-width: 900px) { html body.apc-home2 #main-content .h-avatar { display: none; } }
 @media (max-width: 899px) { html body.apc-home2 #main-content .h-photo { display: none; } }
 @media (max-width: 760px) { html body.apc-home2 #main-content { padding-bottom: 88px; } }
-/* Home Plan steps: number beside the text so 5 steps stay short on phones */
-html body.apc-home2 #main-content #home-plan .h-steps { max-width: 720px; gap: 16px; }
-html body.apc-home2 #main-content #home-plan .h-steps .h-card { display: flex; flex-direction: row; align-items: center; text-align: left; gap: 16px; padding: 16px 24px; }
-html body.apc-home2 #main-content #home-plan .h-steps .h-num { flex: none; }
-html body.apc-home2 #main-content #home-plan .h-steps p { margin: 0 !important; }
-html body.apc-home2 #main-content #home-plan .h-plan-how { margin-top: 48px !important; text-align: center; }
+/* Home Plan (CJ, 11 Dec 2026): photo beside the text on desktop, stacked on phones; one level of white cards on cream */
+html body.apc-home2 #main-content #home-plan .hp-hero { display: grid; gap: 32px; align-items: center; }
+html body.apc-home2 #main-content #home-plan .hp-hero-text { text-align: center; }
+html body.apc-home2 #main-content #home-plan .hp-photo { margin: 0; }
+html body.apc-home2 #main-content #home-plan .hp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+html body.apc-home2 #main-content #home-plan .hp-photo figcaption { margin-top: 8px; font-size: 13px; color: #4B5563; text-align: right; }
+html body.apc-home2 #main-content #home-plan .hp-moment { margin: 24px auto 0 !important; max-width: 40ch; font-size: 18px; color: #1F2937; }
+html body.apc-home2 #main-content #home-plan .hp-made-up { margin-top: 8px !important; }
+html body.apc-home2 #main-content #home-plan :is(.hp-who, .hp-group) { text-align: left; }
+html body.apc-home2 #main-content #home-plan .hp-who { max-width: 720px; margin: 48px auto 0; }
+html body.apc-home2 #main-content #home-plan .hp-who ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+html body.apc-home2 #main-content #home-plan .hp-who li { position: relative; padding-left: 28px; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-who li::before { content: ""; position: absolute; left: 6px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #1F2937; }
+html body.apc-home2 #main-content #home-plan .hp-how { margin-top: 56px !important; text-align: center; }
+html body.apc-home2 #main-content #home-plan .hp-how-grid { display: grid; gap: 24px; margin-top: 24px; align-items: start; }
+html body.apc-home2 #main-content #home-plan .hp-groups { display: grid; gap: 16px; }
+html body.apc-home2 #main-content #home-plan .hp-group h4 { margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 20px; }
+html body.apc-home2 #main-content #home-plan .hp-group > p { margin: 0 !important; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+html body.apc-home2 #main-content #home-plan .hp-steps li { display: flex; align-items: center; gap: 16px; }
+html body.apc-home2 #main-content #home-plan .hp-steps .h-num { flex: none; }
+html body.apc-home2 #main-content #home-plan .hp-steps p { margin: 0 !important; color: #374151; }
+html body.apc-home2 #main-content #home-plan .hp-about { max-width: 720px; margin: 56px auto 0; flex-direction: row; align-items: center; gap: 24px; }
+html body.apc-home2 #main-content #home-plan .hp-about img { flex: none; width: 96px; height: 96px; aspect-ratio: 1; border-radius: 50% !important; object-fit: cover; }
+html body.apc-home2 #main-content #home-plan .hp-about div { text-align: left; }
+html body.apc-home2 #main-content #home-plan .hp-about h3 { margin: 0 0 8px; }
+html body.apc-home2 #main-content #home-plan .hp-about p { margin: 0 !important; color: #374151; }
+@media (max-width: 599px) { html body.apc-home2 #main-content #home-plan .hp-about { flex-direction: column; } html body.apc-home2 #main-content #home-plan .hp-about div { text-align: center; } }
+@media (min-width: 900px) {
+  html body.apc-home2 #main-content #home-plan .hp-hero { grid-template-columns: 1fr 1fr; gap: 48px; }
+  html body.apc-home2 #main-content #home-plan .hp-hero-text, html body.apc-home2 #main-content #home-plan .hp-hero-text :is(h1, h2), html body.apc-home2 #main-content #home-plan .hp-hero-text .h-lede, html body.apc-home2 #main-content #home-plan .hp-hero-text .hp-moment, html body.apc-home2 #main-content #home-plan .hp-hero-text .h-small { text-align: left !important; margin-left: 0 !important; }
+  html body.apc-home2 #main-content #home-plan .hp-how-grid { grid-template-columns: 5fr 7fr; gap: 32px; }
+  html body.apc-home2 #main-content #home-plan .hp-how-grid > .hp-groups:only-child { grid-column: 1 / -1; max-width: 720px; margin: 0 auto; }
+}
+/* The floating call bar must not cover the last footer line (the crisis numbers) on phones */
+@media (max-width: 700px) { html body.apc-home2 .apc-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; } }
