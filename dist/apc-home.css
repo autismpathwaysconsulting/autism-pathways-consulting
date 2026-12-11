@@ -149,3 +149,9 @@ html body.apc-home2 #main-content #home-plan .hp-about p { margin: 0 !important;
 }
 /* The floating call bar must not cover the last footer line (the crisis numbers) on phones */
 @media (max-width: 700px) { html body.apc-home2 .apc-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; } }
+/* Pathway Programme (CJ, 11 Dec 2026): two single-level cards, plain lists; small photo credits under stock photos */
+html body.apc-home2 #main-content .pp-credit { margin: -8px 0 0 !important; font-size: 13px !important; color: #4B5563 !important; text-align: right; }
+html body.apc-home2 #main-content .pp-cards .h-card h3 { margin: 0; }
+html body.apc-home2 #main-content .pp-cards ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+html body.apc-home2 #main-content .pp-cards li { position: relative; padding-left: 28px; color: #374151; }
+html body.apc-home2 #main-content .pp-cards li::before { content: ""; position: absolute; left: 6px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #1F2937; }

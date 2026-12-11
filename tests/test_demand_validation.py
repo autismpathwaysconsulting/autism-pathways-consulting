@@ -11,20 +11,20 @@ class DemandValidationTests(unittest.TestCase):
   self.assertIn('18 families helped since 2016',hero)
   self.assertIn('On Google Meet</span> · <span class="h-nowrap">Camera off is fine</span> · <span class="h-nowrap">Nothing to pay',hero)
   self.assertEqual(hero.count('href="/go/first-step-call">Get one step to try: <span class="h-nowrap">free 15-min call'),1)
-  self.assertEqual(s.count('<section '),6)
-  self.assertEqual(s.count('<a class="h-btn" href="/go/first-step-call">Get one step to try: <span class="h-nowrap">free 15-min call</span></a>'),7)
+  self.assertEqual(s.count('<section '),7)  # Home Plan section added 11 Dec 2026
+  self.assertEqual(s.count('<a class="h-btn" href="/go/first-step-call">Get one step to try: <span class="h-nowrap">free 15-min call</span></a>'),6)
   self.assertNotIn('data-reveal',s)
   self.assertNotIn('data-cal-inline',s)
   self.assertIn('class="h-bar"',s)
   # Home page visits and booking clicks are counted by homepage.js (site metrics); keep it loaded
   self.assertIn('homepage.js',s)
-  for text in ['Tell me one hard moment','We look at what may be behind it','You leave with one step to try','Meltdowns after school','4 online sessions over 10 to 12 weeks','My child already sees an OT and a speech therapist. Can you help?','Home Plan and Team Coordination','APC works with you, not instead of the therapists your child is already seeing.','Parent-reported. Every family is different.','I confirm fit first, then share fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
+  for text in ['Tell me one hard moment','We look at what may be behind it','You leave with one step to try','Meltdowns after school','8 weeks in a small group of up to 6 families','How is this different from the Pathway Programme?','Your autistic child can’t tell you what they want yet','Join the list for the next group','APC works with you, not instead of the therapists your child is already seeing.','Parent-reported. Every family is different.','CJ shares fees on the free call.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
   # No price on the call-first home page
   for text in ['RM1,250','RM710','RM530','extra sessions, then a full refund','RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
   for page in ['index.html','parents.html','pay/index.html','terms.html']:
    s=(R/page).read_text()
-   # The 9 Dec 2026 programme runs 4 sessions over 10 to 12 weeks; the retired 8-session offer stays out
+   # The 11 Dec 2026 programme is an 8-week small group; the old one-to-one wording and guarantee lines stay out
   for text in ['coaching','6 weeks','Home Support','Eight 60-minute','Family Playbook','home visits','3 monthly payments','Singapore and other countries: Wise']:self.assertNotIn(text,s,page)
  def test_terms_publish_no_prices(self):
   # Prices are shared on the call or in a written quote, matching /pay/ (CJ, 13 Nov 2026)
@@ -38,12 +38,14 @@ class DemandValidationTests(unittest.TestCase):
   for i in ['pattern-finder','pattern-session']:self.assertIn('<section hidden class="demand-section" id="'+i+'"',s)
   ids=[s.index('id="'+i+'"') for i in ['home-support','quick-check','pattern-finder','pattern-session','parent-questions','first-step-call']]
   self.assertEqual(ids,sorted(ids))
-  for text in ['On Etsy','Live online group','Coming soon. Dates go to Quick Check email subscribers first.','Fees are shared privately, before you decide. Nothing is paid before your first session.','4 online sessions over 10 to 12 weeks','Get one step to try: free 15-min call',PAY]:self.assertIn(text,s)
-  promises=s[s.index('class="parent-promises"'):s.index('id="pattern-finder"')]
-  for text in ['What you can count on','Every session','Ends with a one-page plan','48 hours','Your written plan after the last session','7 days','To tell CJ session 1 is not right, and pay nothing']:self.assertIn(text,promises)
+  for text in ['On Etsy','Live online group','Coming soon. Dates go to Quick Check email subscribers first.','CJ shares fees on the free call.','8 weeks in a small group of up to 6 families','Join the list for the next group: free 15-minute call','href="/home-plan"',PAY]:self.assertIn(text,s)
+  programme=s[s.index('id="home-support"'):s.index('id="quick-check"')]
+  for text in ['What happens each week','Also included','2 private video reviews with CJ','The first group is being planned now.']:self.assertIn(text,programme)
+  # No dates or guarantee lines until CJ has run the trial groups (CJ, 11 Dec 2026)
+  for text in ['pay nothing','no cost','next intake','Session 1']:self.assertNotIn(text,s)
   # Full inclusions live in one FAQ answer (CJ, 11 Nov 2026: the long lists looked messy)
   faq=s[s.index('id="parent-questions"'):]
-  for text in ['A weekly WhatsApp check-in between sessions, and a settling month after.','up to 2 more sessions at no cost','in English or Bahasa Malaysia']:self.assertIn(text,faq)
+  for text in ['a live practice session on Google Meet','in English or Bahasa Malaysia','CJ shares fees on the free call.']:self.assertIn(text,faq)
   # The Home Support price is shared on the call, not on any public page
   for page in ['parents.html','pay/index.html','terms.html','index.html']:
    for price in ['RM1,797','RM4,997','RM7,997','RM4,998','RM7,998','SGD 1,800']:self.assertNotIn(price,(R/page).read_text())

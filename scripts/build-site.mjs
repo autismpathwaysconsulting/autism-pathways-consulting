@@ -193,6 +193,7 @@ export const PUBLIC_FILES = Object.freeze([
   "apc-logo-160.webp",
   "index.html",
   "home-plan.html",
+  "home-picture-cards-table.webp",
   "home-plan-mother-child-blocks-480.webp",
   "home-plan-mother-child-blocks-960.webp",
   "home-plan-parent-child-480.webp",
