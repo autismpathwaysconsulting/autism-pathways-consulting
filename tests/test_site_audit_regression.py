@@ -25,8 +25,9 @@ class SiteAuditRegression(unittest.TestCase):
             self.assertNotRegex(page, r"(?i)over\s+(?:10|ten)\s+years|10\+\s+years")
         self.assertIn("<h1>Meet CJ Lim</h1><p class=\"about-lead\">Autism educator and founder of APC.</p>", about)
         self.assertIn("part-time lecturer with CAE Malaysia", about)
-        # SPARK Communication may be named (CJ, 11 Nov 2026); the vague "Hanen-informed" wording stays out
+        # SPARK is not named on parent pages (11 Dec 2026); the vague "Hanen-informed" wording stays out
         self.assertNotRegex(about, r"Hanen-informed parent guidance")
+        self.assertNotIn("SPARK", about)
 
     def test_blog_closing_offers_one_call(self):
         # One sales path during the freeze (CJ, 11 Nov 2026): no "coming soon" session, no app link
