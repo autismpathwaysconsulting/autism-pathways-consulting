@@ -192,6 +192,7 @@ export const PUBLIC_FILES = Object.freeze([
   "cj-photo-224.webp",
   "apc-logo-160.webp",
   "index.html",
+  "home-plan.html",
   "mealtimes.html",
   "meltdowns.html",
   "mornings.html",

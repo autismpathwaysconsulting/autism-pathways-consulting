@@ -113,3 +113,9 @@ html body.apc-home2 #main-content .h-avatar { display: inline-block; width: 48px
 @media (min-width: 900px) { html body.apc-home2 #main-content .h-avatar { display: none; } }
 @media (max-width: 899px) { html body.apc-home2 #main-content .h-photo { display: none; } }
 @media (max-width: 760px) { html body.apc-home2 #main-content { padding-bottom: 88px; } }
+/* Home Plan steps: number beside the text so 5 steps stay short on phones */
+html body.apc-home2 #main-content #home-plan .h-steps { max-width: 720px; gap: 16px; }
+html body.apc-home2 #main-content #home-plan .h-steps .h-card { display: flex; flex-direction: row; align-items: center; text-align: left; gap: 16px; padding: 16px 24px; }
+html body.apc-home2 #main-content #home-plan .h-steps .h-num { flex: none; }
+html body.apc-home2 #main-content #home-plan .h-steps p { margin: 0 !important; }
+html body.apc-home2 #main-content #home-plan .h-plan-how { margin-top: 48px !important; text-align: center; }
