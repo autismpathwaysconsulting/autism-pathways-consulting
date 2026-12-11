@@ -10,13 +10,16 @@ const nav=`<nav class="apc-shell-nav" id="apc-primary-nav" aria-label="Primary n
 const [ctaHref,ctaLabel]=config.cta;
 // Phones show the short label; the hidden one is display:none, so the accessible name always matches what is on screen.
 const cta=current=>`<a class="apc-shell-start" href="${ctaHref}"${current?' aria-current="page"':''}><span class="apc-cta-long">${ctaLabel}</span><span class="apc-cta-short">${ctaLabel}</span></a>`;
-const [legal,scope,crisis]=config.footer;
+const [legal,parentScope,crisis,educatorScope]=config.footer;
+// Educator pages keep the educator wording (CJ, 11 Dec 2026); every other page uses the parent line.
+const educatorPages=new Set(['schools.html','teacher-talk.html']);
+let scope=parentScope;
 // The footer keeps every audience page and the free Quick Check, whatever the header menu shows.
 const pages=[['/about','About CJ'],['/parents','For Parents'],['/schools','For Centres and Schools'],['/teacher-talk','Teacher Talk'],['/resources','Resources']];
 const explore=[...pages,['/big-reactions-quick-check','Free Quick Check']];
 const policies=[['/privacy','Privacy Policy'],['/terms','Terms and Conditions'],['/cancellation-policy','Cancellation Policy'],['/disclaimer','Disclaimer']];
 // Every public page carries the company line and the scope paragraph; main pages keep the link columns.
-const mainFooter=`<footer class="apc-footer">
+const mainFooter=()=>`<footer class="apc-footer">
   <div class="apc-footer-inner">
     <div class="apc-footer-brand"><a href="/" class="apc-footer-logo">Autism Pathways Consulting</a></div>
     <nav class="apc-footer-column" aria-label="Explore"><h3>Explore</h3>${links(explore)}</nav>
@@ -24,7 +27,7 @@ const mainFooter=`<footer class="apc-footer">
   </div>
   <div class="apc-footer-bottom"><p>${legal}</p><nav class="apc-footer-policies" aria-label="Policies">${policies.map(([href,label])=>`<a href="${href}">${label}</a>`).join('<span aria-hidden="true"> · </span>')}</nav><p>${scope}</p><p>${crisis}</p></div>
 </footer>`;
-const minimalFooter=`<footer class="apc-footer apc-footer-minimal">
+const minimalFooter=()=>`<footer class="apc-footer apc-footer-minimal">
   <div class="apc-footer-minimal-inner">
     <a href="/" class="apc-footer-logo">Autism Pathways Consulting</a>
     <nav class="apc-footer-minimal-links" aria-label="Footer navigation">${links(pages)}</nav>
@@ -37,14 +40,15 @@ const minimalFooter=`<footer class="apc-footer apc-footer-minimal">
 const changed=[];
 for(const file of PUBLIC_FILES.filter(p=>p.endsWith('.html')&&!p.startsWith('content-os/')&&!p.startsWith('pathways-lab/'))){
  const url=new URL(file,root),old=await fs.readFile(url,'utf8');
+ scope=educatorPages.has(file)?educatorScope:parentScope;
  let next=old.replace(/<button class="apc-nav-toggle"[\s\S]*?<\/button>(?:<script>[^<]*<\/script>)?/g,'');
  next=next.replace(/<nav class="apc-shell-nav"[\s\S]*?<\/nav>/g,toggle+nav);
  next=next.replace(/<a class="apc-shell-start"[^>]*>[\s\S]*?<\/a>/g,cta(false));
  // Retired routes: educator training moved to /teacher-talk, everything else under /services to /parents.
  next=next.replace(/href="\/services#educator-training"/g,'href="/teacher-talk"').replace(/href="\/services(#[^"]*)?"/g,'href="/parents"');
  next=next.replace(/APC Calm(?: Companion)?(?![\w])/g,'APC Calm App').replace(/APC Calm App App/g,'APC Calm App');
- next=next.replace(/<footer class="apc-footer apc-footer-minimal">[\s\S]*?<\/footer>/g,minimalFooter);
- next=next.replace(/<footer class="apc-footer">[\s\S]*?<\/footer>/g,mainFooter);
+ next=next.replace(/<footer class="apc-footer apc-footer-minimal">[\s\S]*?<\/footer>/g,minimalFooter());
+ next=next.replace(/<footer class="apc-footer">[\s\S]*?<\/footer>/g,mainFooter());
  if(file==='programmes.html')for(const [id,name]of Object.entries(config.programmes)){
   const label=name.replace(/&/g,'&amp;');
   next=next.replace(new RegExp(`(<input[^>]*name="programmes"[^>]*value="${id}"[^>]*>)[^<]*`),`$1${label}`);
