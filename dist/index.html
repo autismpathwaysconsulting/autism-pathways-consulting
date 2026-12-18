@@ -382,10 +382,12 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.try{padding:72px 0}.try-grid{grid-template-columns:1fr}.try-card{padding:28px}.tc-goal{font-size:28px}}
 .hero .what{font:400 clamp(16px,1.4vw,18px)/1.5 Outfit,sans-serif;color:#D9B07A;margin-top:22px;letter-spacing:.01em} .hero .what+.btn{margin-top:32px}
 .scenes figure{background:transparent!important}.scenes{background:var(--cream);padding-bottom:24px!important}.scenes+.try{padding-top:24px!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 18px;background:#FFF9F1;color:#1F2937;font:600 16px Outfit,sans-serif;border-radius:8px}.skip:focus{top:12px}
 </style>
 
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="Autism Pathways Consulting, home"><img src="/e/assets/apc-logo-light.webp" alt="Autism Pathways Consulting" width="94" height="48"></a>
  <nav><a href="#about">About</a><a href="#teach">Your plan</a><a href="#approach">Approach</a><a href="#advisory">Advisory</a><a href="#faq">Questions</a></nav>
@@ -399,12 +401,12 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
   <p class="setup">You've invested years of time, money and energy in your child.</p>
   <h1><span>Same meltdowns.</span> <span>Same mornings.</span> <span>Year after year?</span></h1>
   <p class="what">Private family advisory for autistic children aged 5 to 18.</p>
-  <a class="btn gold" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Book a private 15-minute consultation</a>
+  <a class="btn gold" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private 15-minute consultation</a>
  </div>
 </section>
 
 <div class="proof"><div class="wrap"><ul>
- <li>18 families since 2016</li><li>Autistic children aged 5 to 18</li><li>Up to 4 new families a quarter</li><li>Replies within 24 hours</li><li>MA Special and Inclusive Education</li><li>Hanen certified</li>
+ <li>19 families since 2016</li><li>Autistic children aged 5 to 18</li><li>Up to 4 new families a quarter</li><li>Replies within 24 hours</li><li>MA Special and Inclusive Education</li><li>Hanen certified</li>
 </ul></div></div>
 
 <section class="pain">
@@ -462,7 +464,7 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
     <p class="tc-step">A quiet 10-minute snack at 5:45pm, then one picture card that shows what comes next. Same time, every day.</p>
     <p class="tc-done"><i class="done on" aria-hidden="true"></i>Tick the Done box each day it works</p>
     <p class="tc-note">An example only. Your child's real goals come from your Family Pattern Review.</p>
-    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Book a private 15-minute consultation</a>
+    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private 15-minute consultation</a>
    </div>
   </div>
  </div>
@@ -542,7 +544,7 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
    </ul>
    <p class="note">I take up to 4 new families each quarter, by invitation after a private consultation. Fees on request.</p>
    <p class="promise">My promise: if none of your 3 goals has moved on your tick sheet by Day 90, your next month is on me.</p>
-   <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Book a private 15-minute consultation</a>
+   <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private 15-minute consultation</a>
   </div>
   <figure class="sample">
    <div class="paper"><img src="/e/assets/sample-plan.webp" alt="A sample afternoon plan page with four picture cards and a Done box" loading="lazy" decoding="async"></div>
@@ -580,7 +582,7 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
    <li>Tell me about your child and what you've tried</li>
    <li>Receive your one-page Advisory Brief within 24 hours: your child's first goal and one step to try this week</li>
   </ol>
-  <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Book a private 15-minute consultation</a>
+  <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private 15-minute consultation</a>
  </div>
 </section>
 
@@ -604,7 +606,7 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
  <div class="wrap">
   <h2>Give your child's team one plan, and one person leading it</h2>
   <p class="call">A private, complimentary 15-minute conversation. You leave with one clear next step.</p>
-  <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Book a private 15-minute consultation</a>
+  <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private 15-minute consultation</a>
  </div>
 </section>
 </main>
@@ -648,11 +650,16 @@ header .btn{min-height:44px;display:inline-flex;align-items:center}
  var btns=document.querySelectorAll('.try-btns button'),goal=document.querySelector('.tc-goal'),step=document.querySelector('.tc-step'),card=document.querySelector('.try-card');
  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  btns.forEach(function(b){b.addEventListener('click',function(){
-  btns.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
+  btns.forEach(function(x){x.setAttribute('aria-selected','false');x.tabIndex=-1});b.setAttribute('aria-selected','true');b.tabIndex=0;
   var d=data[+b.dataset.k];
   var swap=function(){goal.textContent=d[0];step.textContent=d[1]};
   if(window.gsap&&!calm){gsap.timeline().to([goal,step],{autoAlpha:0,y:-6,duration:.15,onComplete:swap}).to([goal,step],{autoAlpha:1,y:0,duration:.3,ease:"power2.out"});}else swap();
- })});
+ });
+ // Arrow keys move between the moments (tabs pattern)
+ b.addEventListener('keydown',function(e){var i=[].indexOf.call(btns,b),n=btns.length,j={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];
+  if(j===undefined)return;e.preventDefault();j=(j+n)%n;btns[j].focus();btns[j].click();});
+ b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;
+ });
  // Done boxes tick as each 90-day step scrolls into view
  var boxes=document.querySelectorAll('.how ol.tl .done');
  if(calm||!('IntersectionObserver' in window)){return;}
