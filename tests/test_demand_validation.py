@@ -8,7 +8,7 @@ class DemandValidationTests(unittest.TestCase):
  def test_home_is_call_first(self):
   # Homepage Option E (CJ, 18 Dec 2026): every button goes to the private consultation on Cal.com
   s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
-  self.assertIn('Request a private consultation',hero)
+  self.assertIn('Book a private 15-minute consultation',hero)
   hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
   self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
