@@ -5,7 +5,7 @@ const navNames=[...labels.primary,...labels.resources].map(([,name])=>name.repla
 for(const width of [320,390,768,1440])for(const route of ['','parents','schools','teacher-talk','resources','free-tool','about','blog','mornings','big-reactions-quick-check']){
  await page.setViewportSize({width,height:900});await page.goto('http://localhost:8899/'+route);await page.evaluate(()=>document.fonts.ready);
  assert.equal(await page.locator('h1').count(),1,route);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${route} ${width} `+JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll("body,body *")).filter(el=>el.getBoundingClientRect().right>innerWidth).map(el=>({tag:el.tagName,cls:el.className,text:el.textContent.slice(0,60),right:el.getBoundingClientRect().right,scroll:el.scrollWidth,width:el.clientWidth,position:getComputedStyle(el).position})))));
- const nav=await page.locator('.apc-shell-nav').textContent();for(const name of navNames)assert.ok(nav.includes(name),`${route} nav missing ${name}`);
+ if(route){const nav=await page.locator('.apc-shell-nav').textContent();for(const name of navNames)assert.ok(nav.includes(name),`${route} nav missing ${name}`);} // homepage (Option E) has its own header
  await page.screenshot({path:path.join(output,`sync-${route||'home'}-${width}.png`),fullPage:true});
 }
 // Text enlargement and reduced-motion layouts.

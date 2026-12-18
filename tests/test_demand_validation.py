@@ -1,3 +1,4 @@
+import re
 """The repositioned journeys keep free routes first, without adding signup or payment routes."""
 from pathlib import Path
 import unittest
@@ -5,16 +6,11 @@ R=Path(__file__).resolve().parents[1]
 PAY='CJ confirms fit and availability first, then sends payment details privately. Malaysia: bank transfer or DuitNow QR. Other countries: from your own Wise account or by international bank transfer.'
 class DemandValidationTests(unittest.TestCase):
  def test_home_is_call_first(self):
-  s=(R/'index.html').read_text();hero=s.split('id="home"')[1].split('</section>')[0]
-  self.assertIn('Same meltdown, every day?',hero)
-  self.assertIn('Talk it through with CJ. Free, 15 minutes, online.',hero)
-  self.assertEqual(hero.count('href="/go/first-step-call">Book a free call'),1)
-  self.assertEqual(s.count('<section '),5)
-  self.assertNotIn('data-reveal',s)
-  self.assertNotIn('data-cal-inline',s)
-  self.assertIn('class="cf-bar"><p><b>Free 15-minute call</b>',s)
-  for text in ['Tell CJ the moment','Get one step to try','Hear if Parent Coaching fits','4 sessions · 6 weeks','We know what to do when it slips','Parent-reported. Every family is different.','CJ confirms fit first, then shares fees privately. Nothing is paid before your first session.','href="/big-reactions-quick-check">free Quick Check']:self.assertIn(text,s)
-  # No price on the call-first home page
+  # Homepage Option E (CJ, 18 Dec 2026): every button goes to the private consultation on Cal.com
+  s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
+  self.assertIn('Request a private consultation',hero)
+  hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
+  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
   for page in ['index.html','parents.html','pay/index.html','terms.html']:
