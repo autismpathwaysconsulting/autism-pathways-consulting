@@ -427,8 +427,6 @@ main p:not(.setup):not(.sub):not(.lede):not(.who):not(.bp-top):not(.tc-goal),.bt
 .story .long-note,.story figcaption{font-size:var(--t-xs)!important}
 main section:not(.hero){padding-top:var(--s-7)!important;padding-bottom:var(--s-7)!important}
 @media(max-width:600px){
- :root{--t-lg:22px;--t-xl:27px;--t-2xl:40px}
- main section:not(.hero){padding-top:var(--s-6)!important;padding-bottom:var(--s-6)!important}
  main section:not(.hero) h2{margin-bottom:var(--s-3)!important}
  .cmp td,.cmp th{font-size:var(--t-xs)!important}
 }
@@ -437,6 +435,21 @@ main .story dt{font-size:var(--t-xs)!important}main .story dd,main .story span:n
 .hero p.cred.cred{font-size:var(--t-xs)!important}
 /* No lonely last words (CJ 18 Dec) */
 h1,h2,h3,.setup,.what,.cred,summary,figcaption,.try-btns button,.tc-goal,.bp-top,.cmp th,.begin li,.how li b{text-wrap:balance} p,li,dd,blockquote,td,.tc-step,.bp-t{text-wrap:pretty}
+/* CJ comments 19 Dec: fluid sizes, button spacing, trust strip grid, centred quote, image behind "life without you", readable hero line */
+:root{--t-lg:clamp(22px,20.24px + .469vw,27px);--t-xl:clamp(27px,22.42px + 1.221vw,40px);--t-2xl:clamp(40px,32.96px + 1.878vw,60px);--pad:clamp(72px,63.55px + 2.254vw,96px)}
+main section:not(.hero){padding-top:var(--pad)!important;padding-bottom:var(--pad)!important}
+.btn,a.btn{line-height:1.25!important;margin-top:var(--s-4)!important}
+header .btn{margin-top:0!important}
+.offer .promise{margin-bottom:0}.tc-note{margin-bottom:0}
+@media(max-width:600px){.btn{padding:16px 24px}}
+.proof ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3) var(--s-4);text-align:center;max-width:960px;margin:0 auto}
+@media(max-width:600px){.proof ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3) var(--s-2)}}
+@media(max-width:374px){:root{--t-2xl:32px}}
+.begin .brief,.final .call{margin-bottom:0!important}
+.pain .pq{margin-left:auto;margin-right:auto;text-align:center;padding:var(--s-4)}
+.later{position:relative;isolation:isolate;overflow:hidden}
+.later::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(15,59,66,.84),rgba(15,59,66,.84)),url(/e/assets/t-morning.webp) center 35%/cover no-repeat}
+.hero .what{color:#fff!important;font-weight:500!important;font-size:var(--t-md)!important;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 </style>
 
 </head>
@@ -461,7 +474,7 @@ h1,h2,h3,.setup,.what,.cred,summary,figcaption,.try-btns button,.tc-goal,.bp-top
 </section>
 
 <div class="proof"><div class="wrap"><ul>
- <li>19 families since&nbsp;2016</li><li>Autistic children aged 5 to&nbsp;18</li><li>Up to 4 new families a&nbsp;quarter</li><li>Replies within 24&nbsp;hours</li><li>MA Special and Inclusive Education</li><li>Hanen&nbsp;certified</li>
+ <li>19 families since&nbsp;2016</li><li>Autistic children aged 5 to&nbsp;18</li><li>Up to 4 new families a&nbsp;quarter</li><li>Replies within 24&nbsp;hours</li><li>MA Special and Inclusive&nbsp;Education</li><li>Hanen&nbsp;certified</li>
 </ul></div></div>
 
 <section class="pain">
