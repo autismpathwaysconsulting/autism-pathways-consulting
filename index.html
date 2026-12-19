@@ -491,6 +491,30 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
 @media(max-width:600px){.cmp-scroll td.us{color:var(--night)!important}}
 @media(min-width:375px){header .hb-long{display:inline!important}header .hb-short{display:none!important}}
 .car .long{box-shadow:none!important;border:1px solid rgba(15,59,66,.14)!important}
+
+/* 19 Dec pm: shorter page */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pain .pq{margin-top:var(--s-6)}
+.meet-fam{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2)}
+.meet-fam li{font-size:18px;line-height:1.5}
+.meet-fam b{display:block;font-weight:600}
+.try h2{margin-bottom:var(--s-2)}
+.try-card .tc-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:var(--s-3)}
+.final.begin li{color:#fff}
+.final.begin li::before{color:var(--gold)}
+.final.begin ol{margin:var(--s-5) 0}
+.final.begin .btn{background:var(--gold);color:var(--ink);margin-top:var(--s-5)}
+.final.begin .brief figcaption{color:rgba(255,255,255,.8)}
+@media(max-width:760px){
+ .teach .tiles{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s-2);padding-bottom:var(--s-1);-webkit-overflow-scrolling:touch}
+ .teach .tiles>figure{flex:0 0 80%;scroll-snap-align:start;margin:0;position:relative;aspect-ratio:4/3}
+}
+@media(max-width:600px){
+ .meet img{width:144px!important;height:144px!important;aspect-ratio:1;object-fit:cover;border-radius:50%!important}
+ .try-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:var(--s-1)!important}
+ .try-btns button{min-height:64px;padding:var(--s-1) var(--s-2)!important;font-size:15px!important;text-align:left}
+}
+@media(min-width:601px){.final.begin .brief{margin-left:auto;margin-right:auto}}
 </style>
 
 </head>
@@ -499,7 +523,7 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="Autism Pathways Consulting, home"><img src="/e/assets/apc-logo-light.webp" alt="Autism Pathways Consulting" width="94" height="48"></a>
  <nav><a href="#about">About</a><a href="#teach">Your roadmap</a><a href="#approach">Approach</a><a href="#advisory">Advisory</a><a href="#faq">Questions</a></nav>
- <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener"><span class="hb-long">Request a private&nbsp;consultation</span><span class="hb-short">Consultation</span></a>
+ <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener"><span class="hb-long">Request a private&nbsp;consultation</span><span class="hb-short">Consultation</span><span class="vh"> (opens in a new tab)</span></a>
 </div></header>
 
 <main id="top">
@@ -508,9 +532,9 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
  <div class="in">
   <p class="setup">You've invested years of time, money and energy in your&nbsp;child.</p>
   <h1><span>Same&nbsp;meltdowns.</span> <span>Same&nbsp;mornings.</span> <span>Year after&nbsp;year?</span></h1>
-  <p class="what">One expert leads your child's roadmap across therapy, school and home. For autistic children aged 5 to&nbsp;18.</p>
+  <p class="what">I work with your child's therapists and school, so everyone follows the same goals at home. For autistic children aged 5 to&nbsp;18.</p>
   <p class="cred">About 10 to 15 minutes a day, at home. Start with a complimentary 15&#8209;minute private&nbsp;consultation.</p>
-  <a class="btn gold" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation</a>
+  <a class="btn gold" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
  </div>
 </section>
 
@@ -529,6 +553,7 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
    <li>Every school holiday, starting&nbsp;over.</li>
    <li>Adult life is coming. Who is planning for&nbsp;it?</li>
   </ul>
+  <figure class="pq"><blockquote>&ldquo;He is more accepting of his routine, and it takes less time to get him to do&nbsp;something.&rdquo;</blockquote><figcaption>Mother of a primary school boy, Malaysia, 2026. Parent-reported.</figcaption></figure>
  </div>
 </section>
 
@@ -541,24 +566,14 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
    <p class="lede">Children often do better when every adult follows one plan. I lead that plan for your family, across therapy, school and&nbsp;home.</p>
    <p class="bio">Since 2016 I have worked with autistic children and their families at home, in school and in therapy. I hold an MA in Special and Inclusive Education and I am Hanen&nbsp;certified.</p>
    <p class="bio">I take on a small number of families each quarter, so I know every child I&nbsp;advise.</p>
+   <ul class="meet-fam" aria-label="Families I work with"><li><b>Your child goes to a centre with its own&nbsp;consultant</b> I make sure home follows the same plan, and that you understand every&nbsp;report.</li><li><b>Your child goes to a centre, but you still feel&nbsp;unsure</b> I explain what the centre is working on and what to do at home&nbsp;tonight.</li><li><b>Your child learns at&nbsp;home</b> I write the plan and guide you, your helper or your child's teacher to carry it&nbsp;out.</li></ul>
   </div>
- </div>
-</section>
-
-<section class="fam" id="families"><div class="wrap"><h2>Families I work&nbsp;with</h2><div class="fam-grid"><div><h3>Your child goes to a centre with its own&nbsp;consultant</h3><p>I make sure home follows the same plan, and that you understand every&nbsp;report.</p></div><div><h3>Your child goes to a centre, but you still feel&nbsp;unsure</h3><p>I explain what the centre is working on and what to do at home&nbsp;tonight.</p></div><div><h3>Your child learns at&nbsp;home</h3><p>I write the plan and guide you, your helper or your child's teacher to carry it&nbsp;out.</p></div></div></div></section>
-
-<section class="scenes">
- <div class="wrap"><h2>Which of these happens in your&nbsp;home?</h2></div>
- <div class="grid">
-  <figure><img src="/e/assets/t-meltdown.webp" alt="A tired mother sits beside her son on the floor" loading="lazy"><figcaption>The 6pm&nbsp;meltdown</figcaption></figure>
-  <figure><img src="/e/assets/t-morning.webp" alt="A father helps his son with his shoes before school" loading="lazy"><figcaption>The 6:45am school&nbsp;rush</figcaption></figure>
-  <figure><img src="/e/assets/t-bed.webp" alt="A mother lies on the bed next to her son" loading="lazy"><figcaption>Still awake at&nbsp;11pm</figcaption></figure>
-  <figure><img src="/e/assets/t-meal.webp" alt="A mother and son make food together at the table" loading="lazy"><figcaption>The same 3 foods, every&nbsp;meal</figcaption></figure>
  </div>
 </section>
 
 <section class="try" id="try">
  <div class="wrap">
+  <h2>Which of these happens in your&nbsp;home?</h2>
   <p class="sub">Tap one to see how a first goal on your roadmap could&nbsp;look.</p>
   <div class="try-grid">
    <div class="try-btns" role="tablist" aria-label="Hard moments">
@@ -568,13 +583,14 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
     <button role="tab" aria-selected="false" data-k="3">The same 3 foods, every meal</button>
    </div>
    <div class="try-card" role="tabpanel" aria-live="polite">
+    <img class="tc-img" src="/e/assets/t-meltdown.webp" alt="A tired mother sits beside her son on the floor" loading="lazy">
     <p class="tc-label">Goal 1 could&nbsp;be</p>
     <h3 class="tc-goal">A calmer&nbsp;6pm</h3>
     <p class="tc-label">First&nbsp;step</p>
     <p class="tc-step">A quiet 10-minute snack at 5:45pm, then one picture card that shows what comes next. Same time, every&nbsp;day.</p>
     <p class="tc-done"><i class="done on" aria-hidden="true"></i>Tick the Done box each day it&nbsp;works</p>
     <p class="tc-note">An example only. Your child's real goals come from your Family Pattern&nbsp;Review.</p>
-    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation</a>
+    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
    </div>
   </div>
  </div>
@@ -627,13 +643,13 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
   <p class="sub">Private Family Advisory works best when 3 things are true. Ideally, both parents join the&nbsp;consultation.</p>
   <ol>
    <li><b>Your child is 5 to&nbsp;18</b><span>Diagnosed, or still waiting for an&nbsp;assessment.</span></li>
-   <li><b>You want one clear&nbsp;plan</b><span>Whether you are just starting, or have tried therapy, school support or a centre and still can't tell what's&nbsp;working.</span></li>
+   <li><b>You want one clear&nbsp;roadmap</b><span>Whether you are just starting, or have tried therapy, school support or a centre and still can't tell what's&nbsp;working.</span></li>
    <li><b>You can give 10 to 15 minutes a&nbsp;day</b><span>I plan it. You, or your helper, carry it out at&nbsp;home.</span></li>
   </ol>
  </div>
 </section>
 
-<section class="cmp"><div class="wrap"><h2>Three ways families usually&nbsp;try</h2><div class="cmp-scroll"><table><thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">On your&nbsp;own</th><th scope="col">A centre&nbsp;package</th><th scope="col" class="us">Private Family&nbsp;Advisory</th></tr></thead><tbody><tr><th scope="row">Who leads the&nbsp;roadmap?</th><td data-label="On your own">You, on top of everything&nbsp;else</td><td data-label="A centre package">The centre, during centre&nbsp;hours</td><td class="us" data-label="Private Family Advisory">One adviser, across therapy, school and&nbsp;home</td></tr><tr><th scope="row">The plan at&nbsp;home</th><td data-label="On your own">Your own reading and&nbsp;guessing</td><td data-label="A centre package">Depends on the&nbsp;centre</td><td class="us" data-label="Private Family Advisory">Written for your child: 3 goals and the&nbsp;steps</td></tr><tr><th scope="row">Seeing&nbsp;progress</th><td data-label="On your own">Hard to&nbsp;tell</td><td data-label="A centre package">At meetings and in&nbsp;reports</td><td class="us" data-label="Private Family Advisory">A weekly tick sheet and a review every 90&nbsp;days</td></tr><tr><th scope="row">Your&nbsp;time</th><td data-label="On your own">Hours of research, on top of&nbsp;everything</td><td data-label="A centre package">Driving, waiting,&nbsp;meetings</td><td class="us" data-label="Private Family Advisory">10 to 15 minutes a day, from&nbsp;home</td></tr></tbody></table></div><p class="cmp-note">Advisory works alongside your child's centre and&nbsp;therapists.</p></div></section>
+<section class="cmp"><div class="wrap"><h2>Three ways families usually&nbsp;try</h2><div class="cmp-scroll"><table><thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">On your&nbsp;own</th><th scope="col">A centre&nbsp;package</th><th scope="col" class="us">Private Family&nbsp;Advisory</th></tr></thead><tbody><tr><th scope="row">Who leads the&nbsp;roadmap?</th><td data-label="On your own">You, on top of everything&nbsp;else</td><td data-label="A centre package">The centre, during centre&nbsp;hours</td><td class="us" data-label="Private Family Advisory">One adviser who keeps home, school and therapy on the same&nbsp;goals</td></tr><tr><th scope="row">The roadmap at&nbsp;home</th><td data-label="On your own">Your own reading and&nbsp;guessing</td><td data-label="A centre package">Depends on the&nbsp;centre</td><td class="us" data-label="Private Family Advisory">Written for your child: 3 goals and the&nbsp;steps</td></tr><tr><th scope="row">Seeing&nbsp;progress</th><td data-label="On your own">Hard to&nbsp;tell</td><td data-label="A centre package">At meetings and in&nbsp;reports</td><td class="us" data-label="Private Family Advisory">A weekly tick sheet and a review every 90&nbsp;days</td></tr><tr><th scope="row">Your&nbsp;time</th><td data-label="On your own">Hours of research, on top of&nbsp;everything</td><td data-label="A centre package">Driving, waiting,&nbsp;meetings</td><td class="us" data-label="Private Family Advisory">10 to 15 minutes a day, from&nbsp;home</td></tr></tbody></table></div><p class="cmp-note">Advisory works alongside your child's centre and&nbsp;therapists.</p></div></section>
 
 <section class="offer" id="advisory">
  <div class="wrap" id="home-support">
@@ -644,17 +660,17 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
   </div>
   <div>
    <ul>
-    <li><b>Family Pattern&nbsp;Review</b><span>You finally see why the hard moments keep&nbsp;happening.</span></li>
+    <li><b>Family Pattern&nbsp;Review</b><span>We map when and where the hard moments happen, so everyone responds the same&nbsp;way.</span></li>
     <li><b>90&#8209;Day Home&nbsp;Roadmap</b><span>Everyone at home knows the same 3 goals and what to&nbsp;do.</span></li>
     <li><b>Monthly Advisory&nbsp;Session</b><span>45 minutes each month. You always know the next&nbsp;step.</span></li>
     <li><b>Priority WhatsApp&nbsp;access</b><span>An answer within 24 hours when something goes&nbsp;wrong.</span></li>
-    <li><b>One update for the whole&nbsp;team</b><span>Each month I send your therapist and school one written plan update, so you stop passing&nbsp;messages.</span></li>
+    <li><b>One update for the whole&nbsp;team</b><span>Each month I send your therapist and school one written roadmap update, so you stop passing&nbsp;messages.</span></li>
     <li><b>Hand-picked introductions</b><span>Less searching for the right therapist or&nbsp;teacher.</span></li>
     <li><b>Quarterly Team&nbsp;Review</b><span>Every 90 days, therapy, school and home agree the next 3&nbsp;goals.</span></li>
    </ul>
-   <p class="note">I lead every plan myself, so I take up to 4 new families each quarter, after a private consultation. Fees on&nbsp;request.</p>
+   <p class="note">I lead every roadmap myself, so I take up to 4 new families each quarter, after a private consultation. Fees on&nbsp;request.</p>
    <p class="promise"><b>My promise:</b> if none of your 3 goals has moved on your tick sheet by Day 90, I advise your family for the next month at no&nbsp;fee.</p>
-   <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation</a>
+   <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
   </div>
   <figure class="sample">
    <div class="paper"><img src="/e/assets/sample-plan.webp" alt="A sample afternoon plan page with four picture cards and a Done box" loading="lazy" decoding="async"></div>
@@ -672,30 +688,17 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
    <div><dt>Before</dt><dd><q>Just crying or saying&nbsp;no.</q><span>Getting him to classes took a long&nbsp;time.</span></dd></div>
    <div><dt>What changed</dt><dd><q>A structured outline of what he has to&nbsp;do.</q><span>One routine the whole family&nbsp;followed.</span></dd></div>
    <div><dt>After</dt><dd><q>He is more accepting of his&nbsp;routine.</q><span>Less time to get him to do&nbsp;something.</span></dd></div>
-  </dl></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><figure class="long sq"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote>&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an hour. Giving him some space to calm down and just acknowledging his feelings seems to really help&nbsp;him&nbsp;better.&rdquo;</blockquote><figcaption>Mother of a school-age boy, Malaysia, 2026. 4 online sessions over about 4 months. Shared with her&nbsp;permission.</figcaption></figure></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="long"><h3>Years,&nbsp;not&nbsp;weeks</h3><p>When I first worked with one boy, the son of a Datin, he did not speak. We tried stories, phonics and short videos, anything that sparked his interest. Some years were slow. We did not give up. Little by little, he began to say more on&nbsp;his&nbsp;own.</p><p class="long-note">Told by CJ, shared with the family's permission. Every child is different. I don't promise speech, and I work alongside your child's speech&nbsp;therapist.</p></div></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story">&larr;</button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story">&rarr;</button></div></div></div></section>
-
-<section class="begin">
- <div class="wrap">
-  <h2>It begins with one&nbsp;conversation</h2>
-  <ol>
-   <li>Choose a time for a 15&#8209;minute private consultation</li>
-   <li>Tell me about your child and what you've&nbsp;tried</li>
-   <li>Receive your one-page Advisory Brief within 24 hours: your child's first goal and one step to try this&nbsp;week</li>
-  </ol>
-  <figure class="brief" aria-label="Example of an Advisory Brief"><div class="brief-paper"><p class="bp-top">Advisory&nbsp;Brief</p><p class="bp-l">What I&nbsp;heard</p><p class="bp-t">School mornings are the hardest, from 6:45am until the car&nbsp;leaves.</p><p class="bp-l">First&nbsp;goal</p><p class="bp-t">Out the door calmly by&nbsp;7:15am</p><p class="bp-l">One step to try this&nbsp;week</p><p class="bp-t">Lay out clothes and the school bag the night before, then one picture card for each morning&nbsp;step.</p><p class="bp-l">Your next&nbsp;step</p><p class="bp-t">If you'd like me to lead the full roadmap, reply to this&nbsp;brief.</p></div><figcaption>An example layout. Your brief is written for your child after your&nbsp;consultation.</figcaption></figure>
-  <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation</a>
- </div>
-</section>
+  </dl></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><figure class="long sq"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote>&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an hour. Giving him some space to calm down and just acknowledging his feelings seems to really help&nbsp;him&nbsp;better.&rdquo;</blockquote><figcaption>Mother of a school-age boy, Malaysia, 2026. 4 online sessions over about 4 months. Shared with her&nbsp;permission.</figcaption></figure></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="long"><h3>Years,&nbsp;not&nbsp;weeks</h3><p>One boy I worked with didn't speak when we started. We tried stories, phonics and short videos, anything that caught his interest. Some months nothing seemed to change. We didn't give up. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="long-note">Told by CJ, shared with the family's permission. Every child is different. I don't promise speech, and I work alongside your child's speech&nbsp;therapist.</p></div></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story">&larr;</button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story">&rarr;</button></div></div></div></section>
 
 <section class="faq" id="faq">
  <div class="wrap">
   <div class="fq-side"><h2>Questions</h2><p>Anything else, ask me in your private consultation.</p></div>
   <div class="fq-list">
-   <details open><summary>What does it&nbsp;cost?</summary><p>Fees, and a start-today rate if you are ready to begin, are shared privately after your consultation. Nothing is paid at the consultation, and there is no pressure to decide that&nbsp;day.</p></details>
+   <details open><summary>What does it&nbsp;cost?</summary><p>Fees are shared privately after your consultation. You can pay in full, or in 2 parts. Nothing is paid at the consultation, and you never have to decide that&nbsp;day.</p></details>
     <details><summary>Can't I find this online for&nbsp;free?</summary><p>You can find tips for free. What you can't find online is someone who knows your child, writes one roadmap that every adult follows, and changes it each month when something isn't&nbsp;working.</p></details>
    <details><summary>What happens after 90&nbsp;days?</summary><p>We review your child's progress together. Most families continue for another 90 days. Others carry on with their roadmap on their&nbsp;own.</p></details>
    <details><summary>How much of my time does it&nbsp;take?</summary><p>Plan on 10 to 15 minutes a day with your child, and one 45-minute advisory session with me each&nbsp;month.</p></details>
-   <details><summary>We already have a&nbsp;therapist</summary><p>Good. I work with them. Your therapist sees your child for a few hours a week. I make sure home and school follow the same&nbsp;plan.</p></details>
+   <details><summary>We already have a&nbsp;therapist</summary><p>Good. I work with them. I help you carry your therapist's goals into home and&nbsp;school.</p></details>
    <details><summary>My partner isn't sure&nbsp;yet</summary><p>Bring your partner to the consultation, so you both hear the same&nbsp;thing.</p></details>
    <details><summary>Does my child need a&nbsp;diagnosis?</summary><p>No. You can request a consultation while you&nbsp;wait.</p></details>
    <details><summary>Is everything kept&nbsp;private?</summary><p>Yes. What you share stays confidential. I only send updates to your child's therapist or teacher with your&nbsp;permission.</p></details>
@@ -704,12 +707,17 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
   </div>
  </div>
 </section>
-<section class="final" id="contact">
+<section class="final begin" id="contact">
  <img loading="lazy" decoding="async" src="/e/assets/call-dad-son.webp" alt="A father and his son looking at a tablet together">
  <div class="wrap">
   <h2>Give your child's team one plan, and one person leading&nbsp;it</h2>
-  <p class="call">A private, complimentary 15&#8209;minute conversation. Within 24 hours, you receive your one-page Advisory Brief with your child's first&nbsp;goal.</p>
-  <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation</a>
+  <ol>
+   <li>Choose a time for a 15&#8209;minute private consultation</li>
+   <li>Tell me about your child and what you've&nbsp;tried</li>
+   <li>Receive your one-page Advisory Brief within 24 hours: your child's first goal and one step to try this&nbsp;week</li>
+  </ol>
+  <figure class="brief" aria-label="Example of an Advisory Brief"><div class="brief-paper"><p class="bp-top">Advisory&nbsp;Brief</p><p class="bp-l">What I&nbsp;heard</p><p class="bp-t">School mornings are the hardest, from 6:45am until the car&nbsp;leaves.</p><p class="bp-l">First&nbsp;goal</p><p class="bp-t">Out the door calmly by&nbsp;7:15am</p><p class="bp-l">One step to try this&nbsp;week</p><p class="bp-t">Lay out clothes and the school bag the night before, then one picture card for each morning&nbsp;step.</p><p class="bp-l">Your next&nbsp;step</p><p class="bp-t">If you'd like me to lead the full roadmap, reply to this&nbsp;brief.</p></div><figcaption>An example layout. Your brief is written for your child after your&nbsp;consultation.</figcaption></figure>
+  <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
  </div>
 </section>
 </main>
@@ -732,10 +740,7 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
  mm.add("(prefers-reduced-motion: no-preference)",function(){
   var h=gsap.timeline({defaults:{ease:"power3.out"}});
   h.from(".hero.cine img",{scale:1.08,duration:1.6,ease:"power2.out"},0)
-   .from(".hero .setup",{y:16,autoAlpha:0,duration:.7},.15)
-   .from(".hero h1 span",{y:28,autoAlpha:0,duration:.75,stagger:.14},.3)
-   .from(".hero .what",{y:10,autoAlpha:0,duration:.6},.5)
-   .from(".hero .btn",{y:12,autoAlpha:0,duration:.6,clearProps:"opacity,visibility,transform"},.6);
+;
   gsap.fromTo(".tl-line i",{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:".how ol.tl",start:"top 80%",end:"bottom 60%",scrub:.6}});
   gsap.from(".how ol.tl li",{y:24,autoAlpha:0,duration:.6,stagger:.15,ease:"power2.out",scrollTrigger:{trigger:".how ol.tl",start:"top 85%",once:true}});
  });
@@ -749,11 +754,13 @@ main .btn,main a.btn{font-size:20px!important;line-height:1.2!important;padding:
   ["Asleep by 9:30pm","Screens off at 8:30pm, then the same 3 bedtime steps in the same order every night."],
   ["One new food on the plate each week","A tiny taste of one new food beside a food your child already likes. No pressure to eat it."]
  ];
+ var pics=[["/e/assets/t-meltdown.webp", "A tired mother sits beside her son on the floor"], ["/e/assets/t-morning.webp", "A father helps his son with his shoes before school"], ["/e/assets/t-bed.webp", "A mother lies on the bed next to her son"], ["/e/assets/t-meal.webp", "A mother and son make food together at the table"]],img=document.querySelector('.tc-img');
  var btns=document.querySelectorAll('.try-btns button'),goal=document.querySelector('.tc-goal'),step=document.querySelector('.tc-step'),card=document.querySelector('.try-card');
  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  btns.forEach(function(b){b.addEventListener('click',function(){
   btns.forEach(function(x){x.setAttribute('aria-selected','false');x.tabIndex=-1});b.setAttribute('aria-selected','true');b.tabIndex=0;
   var d=data[+b.dataset.k];
+  var p=pics[+b.dataset.k];img.src=p[0];img.alt=p[1];
   var swap=function(){goal.textContent=d[0];step.textContent=d[1]};
   if(window.gsap&&!calm){gsap.timeline().to([goal,step],{autoAlpha:0,y:-6,duration:.15,onComplete:swap}).to([goal,step],{autoAlpha:1,y:0,duration:.3,ease:"power2.out"});}else swap();
  });
