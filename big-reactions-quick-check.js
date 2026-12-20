@@ -49,6 +49,7 @@ if (form) form.src = attributedFormUrl(form.src);
 document.querySelectorAll("a[href^='https://b0f4b8a0.sibforms.com/']").forEach(link => { link.href = attributedFormUrl(link.href); });
 
 recordMetric("page_view");
+if (window.location.hash === "#get-the-check") recordMetric("form_open");
 document.querySelector("[data-form-open]")?.addEventListener("click", () => recordMetric("form_open"));
 
 window.addEventListener("message", event => {
