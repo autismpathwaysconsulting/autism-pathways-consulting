@@ -237,6 +237,8 @@ export const PUBLIC_FILES = Object.freeze([
   "thank-you/apc-logo-light.webp",
   "e/assets/apc-logo-light.webp",
   "e/assets/call-dad-son.webp",
+  "e/assets/cj-halfbody.webp",
+  "e/assets/cj-headshot.webp",
   "e/assets/cj-photo.webp",
   "e/assets/hero-mum-son.webp",
   "e/assets/i-bag.webp",
