@@ -675,6 +675,41 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 @media(max-width:374px){.try .t2 .try-card{grid-template-columns:1fr}.try .t2 .tc-img{display:none}}
 
 </style>
+<style>
+/* 20 Dec: roadmap topics and "one day" restyled to match */
+.teach{background:#fff;padding:var(--s-7) 0}
+.teach h2{text-align:center!important;margin:0 auto var(--s-2)!important}
+#teach .tc2-sub{text-align:center;color:var(--soft);font-size:18px!important;margin:0 auto var(--s-5);max-width:46ch}
+.tl2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-4) var(--s-3)}
+.tl2 figure{margin:0}
+.tl2 img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.tl2 figcaption{margin-top:var(--s-1);font:500 18px/1.35 Outfit,sans-serif;color:var(--ink)}
+.teen2{display:grid;grid-template-columns:160px 1fr;gap:var(--s-4);align-items:center;margin-top:var(--s-5);padding:var(--s-2);background:var(--cream);border-radius:24px}
+.teen2 img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.teen2 h3{font:400 22px/1.25 "Young Serif",Georgia,serif;color:var(--night);margin:0 0 var(--s-1);letter-spacing:0}
+.teen2 p{margin:0;font-size:18px;line-height:1.55;max-width:56ch}
+.later2{background:var(--night);color:#fff;padding:var(--s-6) 0}
+#teach .tl2 figcaption{font-size:18px!important;line-height:1.35!important}
+@media(max-width:760px){#teach .tl2 figcaption{font-size:15px!important}}
+#oneday h2{margin:0!important}
+.later2 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);align-items:center}
+.later2 h2{color:#fff;text-align:left!important;margin:0!important;max-width:18ch}
+#oneday p{margin:0;font-size:22px!important;line-height:1.5;color:rgba(255,255,255,.85);max-width:34ch}
+@media(max-width:760px){
+ .teach{padding:var(--s-6) 0}
+ #teach .tc2-sub{margin-bottom:var(--s-4)}
+ .tl2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:var(--s-2);margin:0 -22px;padding:0 22px var(--s-1);scroll-padding:0 22px;overscroll-behavior-x:contain}
+ .tl2::-webkit-scrollbar{display:none}
+ .tl2 figure{flex:0 0 42%;scroll-snap-align:start}
+ .tl2 figcaption{font-size:15px}
+ .teen2{grid-template-columns:96px 1fr;gap:var(--s-2);align-items:start}
+ .teen2 h3{font-size:18px}
+ #teach .teen2 p{font-size:15px!important}
+ .later2 .wrap{grid-template-columns:1fr;gap:var(--s-3)}
+ #oneday p{font-size:18px!important}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -751,8 +786,8 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 <section class="teach" id="teach">
  <div class="wrap">
   <h2>What your child's roadmap can&nbsp;cover</h2>
-  <p class="sub">I build the roadmap and guide the adults who carry it out at home, in school and in therapy. Every roadmap follows your child's needs and strengths. Most families start with two or three of&nbsp;these.</p>
-  <div class="tiles">
+  <p class="tc2-sub">Built around your child's needs and strengths. Most families start with 2 or 3 of&nbsp;these.</p>
+  <div class="tl2">
    <figure><img src="/e/assets/plan-cards.webp" alt="A girl matching cards at a table with her mother" loading="lazy" width="800" height="600"><figcaption>Reading, writing and&nbsp;maths</figcaption></figure>
    <figure><img src="/e/assets/prog-floor.webp" alt="A young boy and his sister playing together on the floor" loading="lazy" width="800" height="1198"><figcaption>Asking for what they&nbsp;need</figcaption></figure>
    <figure><img src="/e/assets/i-bag.webp" alt="Two children walking to school with backpacks" loading="lazy" width="320" height="320"><figcaption>Getting ready for&nbsp;school</figcaption></figure>
@@ -764,11 +799,11 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
    <figure><img src="/e/assets/s-shop.webp" alt="A woman shopping in a small grocery store" loading="lazy" width="320" height="320"><figcaption>Going&nbsp;out</figcaption></figure>
    <figure><img src="/e/assets/s-tablet.webp" alt="A boy using a tablet on the sofa" loading="lazy" width="320" height="320"><figcaption>Screen&nbsp;time</figcaption></figure>
   </div>
-  <div class="teen"><img src="/e/assets/i-dress.webp" alt="Clothes laid out ready for the day" loading="lazy" width="320" height="320"><div><h3>For teens, 13 to&nbsp;18</h3><p>Puberty and growing up, privacy and personal care, and the everyday skills adult life needs: money, travel and getting through the day without&nbsp;you.</p></div></div>
+  <div class="teen2"><img src="/e/assets/i-dress.webp" alt="Clothes laid out ready for the day" loading="lazy" width="320" height="320"><div><h3>For teens, 13 to&nbsp;18</h3><p>Puberty and growing up, privacy and personal care, and the everyday skills adult life needs: money, travel and getting through the day without&nbsp;you.</p></div></div>
  </div>
 </section>
 
-<section class="later">
+<section class="later2" id="oneday">
  <div class="wrap">
   <h2>One day, your child will need to manage life without&nbsp;you</h2>
   <p>Dressing, eating, travelling, filling the day. I help you build those skills now, one step at a&nbsp;time.</p>
