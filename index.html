@@ -535,12 +535,152 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 .offer .decide-o{margin-top:var(--s-3);font-size:15px;color:rgba(255,249,241,.72);max-width:42ch}
 </style>
 
+<style>
+/* 20 Dec clean-up: Charles Liu scale (15/18/22/27/40/60, spacing 8 to 96), one focal point per section */
+.hero.cine{min-height:min(calc(100svh - 76px),900px)!important}
+.car-track,.tiles{overscroll-behavior-x:contain}
+/* Meet */
+.meet{padding:var(--s-7) 0}
+.meet .m2{display:grid;grid-template-columns:320px 1fr;gap:var(--s-6);align-items:center}
+.meet .m2 img{width:100%;max-width:none;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;margin:0}
+.meet .m2 h2{text-align:left!important;margin:0 0 var(--s-2)!important;max-width:none}
+.m2-cred{font:500 15px/1.5 Outfit,sans-serif;color:var(--accent);margin:0 0 var(--s-3)}
+.m2-lede{font-size:22px;line-height:1.45;max-width:36ch;margin:0 0 var(--s-4)}
+.m2-lab{font:500 15px/1.2 Outfit,sans-serif;color:var(--soft);margin:0 0 var(--s-1)}
+.m2-fam{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.m2-fam li{display:flex;justify-content:space-between;gap:var(--s-2);padding:var(--s-2) 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.4}
+.m2-fam b{font-weight:500}
+.m2-fam span{color:var(--soft);text-align:right}
+/* Stories */
+.story{padding:var(--s-7) 0}
+.story .car{margin:0 auto}
+.story .car-nav{justify-content:center}
+.story .car-slide>.sl{flex:1}
+.story .sl{background:#fff;border-radius:20px;padding:var(--s-5);text-align:left;display:flex;flex-direction:column;gap:var(--s-3);box-sizing:border-box}
+.story .sl h3{font:400 27px/1.2 "Young Serif",Georgia,serif;color:var(--night);margin:0;letter-spacing:0}
+.story .sl-q{font:400 22px/1.5 Outfit,sans-serif;color:var(--ink);margin:0}
+.story .sl-chg{margin:auto 0 0;font-size:18px;line-height:1.45;padding-top:var(--s-3);border-top:1px solid var(--line)}
+.story .sl-chg b{display:block;font:500 15px/1.4 Outfit,sans-serif;color:var(--accent);margin-bottom:4px}
+.story .sl-who{margin:0;font-size:15px;line-height:1.45;color:var(--soft)}
+/* Which of these */
+.try{padding:var(--s-6) 0}
+.try .t2{max-width:960px}
+.try .t2 h2{text-align:center!important;margin:0 auto var(--s-1)!important}
+.t2-sub{text-align:center;color:var(--soft);margin:0 0 var(--s-4);font-size:18px}
+.try .t2 .try-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-1);margin:0 0 var(--s-3)}
+.try .t2 .try-btns button{min-height:48px;width:auto;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 18px/1.2 Outfit,sans-serif;cursor:pointer;text-align:center}
+.try .t2 .try-btns button[aria-selected="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+.try .t2 .try-card{display:grid;grid-template-columns:320px 1fr;gap:var(--s-4);align-items:center;background:#fff;border-radius:24px;padding:var(--s-2);text-align:left;box-shadow:none;margin:0}
+.try .t2 .tc-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin:0}
+.try .t2 .tc-label{font:500 15px/1.4 Outfit,sans-serif;color:var(--accent);margin:0 0 4px}
+.try .t2 .tc-goal{font:400 27px/1.2 "Young Serif",Georgia,serif;color:var(--night);margin:0 0 var(--s-2);letter-spacing:0}
+.t2-step{margin:0 0 var(--s-2);font-size:18px;line-height:1.5}
+.t2-step b{font-weight:500}
+.try .t2 .tc-note{font-size:15px;line-height:1.45;color:var(--soft);margin:0}
+/* Roadmap */
+.rm{background:#fff;padding:var(--s-7) 0}
+.rm h2{text-align:center!important;margin:0 auto var(--s-2)!important}
+.rm-sub{text-align:center;color:var(--soft);margin:0 0 var(--s-6);font-size:18px}
+.rm-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4);position:relative}
+.rm-tl::before,.rm-tl::after{content:"";position:absolute;left:12px;right:12px;top:11px;height:2px;background:var(--line)}
+.rm-tl::after{background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.rm-tl.in::after{transform:none}
+.rm-tl li{position:relative;padding-top:var(--s-5)}
+.rm-tl li::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line);box-sizing:border-box;z-index:1;transition:background-color .3s,border-color .3s}
+.rm-tl.in li::before{background:var(--gold);border-color:var(--gold)}
+.rm-tl.in li:nth-child(2)::before{transition-delay:.4s}.rm-tl.in li:nth-child(3)::before{transition-delay:.8s}.rm-tl.in li:nth-child(4)::before{transition-delay:1.2s}
+.rm-tl em{display:block;font:500 15px/1.3 Outfit,sans-serif;font-style:normal;color:var(--accent);margin-bottom:var(--s-1)}
+.rm-tl b{display:block;font:400 22px/1.25 "Young Serif",Georgia,serif;font-weight:400;color:var(--night);margin-bottom:var(--s-1)}
+.rm-tl span{display:block;font-size:18px;line-height:1.5;color:var(--soft);margin-bottom:var(--s-2)}
+.rm-tl i{display:block;font-style:normal;font-weight:500;font-size:15px;line-height:1.45;color:var(--night);padding-left:12px;border-left:2px solid var(--gold)}
+.rm-page{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s-5);align-items:center;margin:var(--s-7) 0 0;padding:var(--s-2);background:var(--cream);border-radius:24px}
+.rm-page img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(15,59,66,.14)}
+.rm-page figcaption{padding-right:var(--s-4)}
+.rm-page h3{font:400 27px/1.2 "Young Serif",Georgia,serif;color:var(--night);margin:0 0 var(--s-2);letter-spacing:0}
+.rm-page p{margin:0 0 var(--s-2);font-size:18px;line-height:1.55}
+.rm-page small{display:block;font-size:15px;line-height:1.45;color:var(--soft)}
+/* Advisory */
+.offer{padding:var(--s-7) 0}
+.offer .a2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);align-items:start}
+.offer .a2 h2{text-align:left!important;color:#fff;margin:0 0 var(--s-3)!important;max-width:none}
+.offer .a2 .a2-sub{font-size:22px;line-height:1.45;color:rgba(255,255,255,.85);max-width:30ch;margin:0 0 var(--s-5)}
+.offer .a2 .a2-price{font:400 40px/1.1 "Young Serif",Georgia,serif;color:var(--gold);margin:0 0 var(--s-1)}
+.offer .a2 .a2-price span{display:block;font:400 18px/1.4 Outfit,sans-serif;color:rgba(255,255,255,.75);margin-top:4px}
+.offer .a2 .a2-note{font-size:15px;line-height:1.45;color:rgba(255,255,255,.72);margin:0 0 var(--s-4)}
+.offer .a2 .btn{margin:0}
+.offer .a2 .a2-lab{font:500 15px/1.2 Outfit,sans-serif;color:var(--gold);margin:0 0 var(--s-2)}
+.offer .a2 .a2-list{list-style:none;margin:0 0 var(--s-4);padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.offer .a2 .a2-list li{position:relative;padding:14px 0 14px 32px;border-bottom:1px solid rgba(255,255,255,.18);font:400 18px/1.4 Outfit,sans-serif;color:#fff}
+.offer .a2 .a2-list li::before{content:"";position:absolute;left:4px;top:20px;width:12px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.offer .a2 .a2-promise{font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);margin:0}
+.a2-promise b{color:var(--gold);font-weight:500}
+/* Final steps: number on the same line as the words */
+.final.begin ol{gap:var(--s-3)!important;margin:var(--s-5) auto!important}
+.final.begin li{display:flex!important;gap:var(--s-2);align-items:baseline;text-align:left;font-size:22px!important;line-height:1.35!important;padding-top:var(--s-2)!important}
+.final.begin li::before{display:inline-block!important;flex:none;margin:0!important;font-size:27px!important;line-height:1!important}
+@media(max-width:760px){
+ .meet,.story,.rm,.offer{padding:var(--s-6) 0}
+ .meet .m2{grid-template-columns:1fr;gap:var(--s-4)}
+ .meet .m2 img{max-width:240px;margin:0 auto}
+ .m2-lede{font-size:18px}
+ .m2-fam li{flex-direction:column;gap:4px}
+ .m2-fam span{text-align:left;font-size:15px}
+ .story .sl{padding:var(--s-4) var(--s-3)}
+ .story .sl h3{font-size:22px}
+ .story .sl-q{font-size:18px}
+ .try .t2 .try-btns{grid-template-columns:1fr 1fr}
+ .try .t2 .try-btns button{font-size:15px;padding:10px 8px}
+ .try .t2 .try-card{grid-template-columns:96px 1fr;gap:var(--s-2);align-items:start}
+ .try .t2 .tc-img{aspect-ratio:1}
+ .try .t2 .tc-goal{font-size:22px}
+ .t2-step{font-size:15px}
+ .rm-sub{margin-bottom:var(--s-5)}
+ .rm-tl{grid-template-columns:1fr;gap:var(--s-4);padding-left:40px}
+ .rm-tl::before,.rm-tl::after{left:11px;right:auto;top:12px;bottom:12px;width:2px;height:auto}
+ .rm-tl::after{transform:scaleY(0);transform-origin:top}
+ .rm-tl li{padding-top:0}
+ .rm-tl li::before{left:-40px;top:2px}
+ .rm-page{grid-template-columns:1fr;gap:var(--s-3);margin-top:var(--s-6)}
+ .rm-page figcaption{padding:0 var(--s-1) var(--s-1)}
+ .rm-page h3{font-size:22px}
+ .offer .a2{grid-template-columns:1fr;gap:var(--s-5)}
+ .offer .a2 .a2-sub{font-size:18px;margin-bottom:var(--s-4)}
+ .offer .a2 .a2-price{font-size:27px}
+ .final.begin li{font-size:18px!important}
+ .final.begin li::before{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.rm-tl::after,.rm-tl li::before{transition:none!important}}
+.try .t2 .tc-step{font:inherit;color:inherit;margin:0}
+@media(max-width:760px){
+ .meet .m2{grid-template-columns:112px 1fr;column-gap:var(--s-3);row-gap:0;align-items:center}
+ .meet .m2>div{display:contents}
+ .meet .m2 img{grid-row:1/3;max-width:none;margin:0;border-radius:16px}
+ .meet .m2 h2{align-self:end;margin:0 0 var(--s-1)!important}
+ .meet .m2 .m2-cred{align-self:start;margin:0;font-size:15px}
+ .meet .m2 .m2-lede,.meet .m2 .m2-lab,.meet .m2 .m2-fam{grid-column:1/-1}
+ .meet .m2 .m2-lede{margin-top:var(--s-3)}
+ .try .t2 .try-card{grid-template-columns:80px 1fr}
+ .try .t2 .tc-goal{margin-bottom:var(--s-1)}
+}
+.story .wrap>h2{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+/* beat the page-wide 18px paragraph rule (ids needed for specificity) */
+#about .m2-cred,#about .m2-lab,#reviews .sl-who,#try .tc-label,#try .tc-note,#advisory .a2-note,#advisory .a2-lab{font-size:15px!important}
+#about .m2-lede,#reviews .sl-q,#advisory .a2-sub{font-size:22px!important}
+#advisory .a2-price{font-size:40px!important;line-height:1.1!important}
+@media(max-width:760px){
+ #about .m2-lede,#reviews .sl-q,#advisory .a2-sub{font-size:18px!important}
+ #advisory .a2-price{font-size:27px!important}
+ #try .t2-step{font-size:15px!important}
+}
+@media(max-width:374px){.try .t2 .try-card{grid-template-columns:1fr}.try .t2 .tc-img{display:none}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="Autism Pathways Consulting, home"><img src="/e/assets/apc-logo-light.webp" alt="Autism Pathways Consulting" width="94" height="48"></a>
- <nav><a href="#about">About</a><a href="#teach">Your roadmap</a><a href="#advisory">Advisory</a><a href="#faq">Questions</a></nav>
+ <nav><a href="#about">About</a><a href="#roadmap">Your roadmap</a><a href="#advisory">Advisory</a><a href="#faq">Questions</a></nav>
  <a class="btn light" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener"><span class="hb-long">Request a private&nbsp;consultation</span><span class="hb-short">Consultation</span><span class="vh"> (opens in a new tab)</span></a>
 </div></header>
 
@@ -572,45 +712,37 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 </section>
 
 <section class="meet" id="about">
- <div class="wrap">
-  <img src="/e/assets/cj-halfbody.webp" alt="CJ Lim, autism family adviser, in a dark suit" width="900" height="1350" loading="lazy">
+ <div class="wrap m2">
+  <img src="/e/assets/cj-headshot.webp" alt="CJ Lim, autism family adviser" width="800" height="1201" loading="lazy" decoding="async">
   <div>
    <h2>Meet CJ&nbsp;Lim</h2>
-   <p class="titles">Private family adviser<i>|</i>MA Special and Inclusive Education<i>|</i>Hanen certified<i>|</i>Klang Valley and&nbsp;online</p>
-   <p class="lede">Children often do better when every adult follows one plan. I help your family bring therapy, school and home onto one&nbsp;plan.</p>
-   <p class="bio">Since 2016 I have worked with autistic children and their families at home, in school and in therapy. I hold an MA in Special and Inclusive Education and I am Hanen&nbsp;certified.</p>
-   <p class="bio">I take on a small number of families each quarter, so I know every child I&nbsp;advise.</p>
-   <ul class="meet-fam" aria-label="Families I work with"><li><b>Your child goes to a centre with its own&nbsp;consultant</b> I make sure home follows the same plan, and that you understand every&nbsp;report.</li><li><b>Your child goes to a centre, but you still feel&nbsp;unsure</b> I explain what the centre is working on and what to do at home&nbsp;tonight.</li><li><b>Your child learns at&nbsp;home</b> I write the plan and guide you, your helper or your child's teacher to carry it&nbsp;out.</li></ul>
+   <p class="m2-cred">MA Special and Inclusive Education &middot; Hanen certified &middot; Klang Valley and&nbsp;online</p>
+   <p class="m2-lede">Since 2016 I have worked with autistic children and their families at home, in school and in therapy. I help your family bring all three onto one&nbsp;plan.</p>
+   <p class="m2-lab">Families I work&nbsp;with</p>
+   <ul class="m2-fam"><li><b>Centre with its own&nbsp;consultant</b><span>Home follows the same&nbsp;plan</span></li><li><b>Centre, but still&nbsp;unsure</b><span>What to do at home&nbsp;tonight</span></li><li><b>Learning at&nbsp;home</b><span>I write the plan, you carry it&nbsp;out</span></li></ul>
   </div>
  </div>
 </section>
 
-<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><figure class="long sq"><h3>Less time getting him&nbsp;to&nbsp;classes</h3><blockquote>&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to classes. I also see that he is able to communicate his needs more precisely now, rather than just crying or&nbsp;saying&nbsp;no.&rdquo;</blockquote><figcaption>Mother of a primary school boy, Malaysia. Voice note to CJ, August 2026. Shared with her&nbsp;permission.</figcaption></figure><dl class="ledger">
-   <div><dt>Before</dt><dd><q>Just crying or saying&nbsp;no.</q><span>Getting him to classes took a long&nbsp;time.</span></dd></div>
-   <div><dt>What changed</dt><dd><q>A structured outline of what he has to&nbsp;do.</q><span>One routine the whole family&nbsp;followed.</span></dd></div>
-   <div><dt>After</dt><dd><q>He is more accepting of his&nbsp;routine.</q><span>Less time to get him to do&nbsp;something.</span></dd></div>
-  </dl></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><figure class="long sq"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote>&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an hour. Giving him some space to calm down and just acknowledging his feelings seems to really help&nbsp;him&nbsp;better.&rdquo;</blockquote><figcaption>Mother of a school-age boy, Malaysia, 2026. 4 online sessions over about 4 months. Parent-reported, shared with her&nbsp;permission.</figcaption></figure></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="long"><h3>Years,&nbsp;not&nbsp;weeks</h3><p>One boy I worked with didn't speak when we started. We tried stories, phonics and short videos, anything that caught his interest. Some months nothing seemed to change. We didn't give up. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="long-note">Told by CJ, shared with the family's permission. Every child is different. I don't promise speech, and I work alongside your child's speech&nbsp;therapist.</p></div></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story">&larr;</button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story">&rarr;</button></div></div></div></section>
+<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="sl"><h3>Less time getting him to&nbsp;classes</h3><blockquote class="sl-q">&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to&nbsp;classes.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> One routine the whole family&nbsp;followed</p><p class="sl-who">Mother of a primary school boy, Malaysia, August 2026. Shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="sl"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote class="sl-q">&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an&nbsp;hour.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> Space to calm down, and naming his&nbsp;feelings</p><p class="sl-who">Mother of a school-age boy, Malaysia, 2026. 4 online sessions. Parent-reported, shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="sl"><h3>Years,&nbsp;not&nbsp;weeks</h3><p class="sl-q">One boy didn't speak when we started. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="sl-chg"><b>What helped</b> Stories, phonics and short videos, alongside his speech&nbsp;therapist</p><p class="sl-who">Told by CJ, with the family's permission. I don't promise&nbsp;speech.</p></article></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story">&larr;</button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story">&rarr;</button></div></div></div></section>
 
 <section class="try" id="try">
- <div class="wrap">
+ <div class="wrap t2">
   <h2>Which of these happens in your&nbsp;home?</h2>
-  <p class="sub">Tap one to see how a first goal on your roadmap could&nbsp;look.</p>
-  <div class="try-grid">
-   <div class="try-btns" role="tablist" aria-label="Hard moments">
-    <button role="tab" aria-selected="true" data-k="0">The 6pm meltdown</button>
-    <button role="tab" aria-selected="false" data-k="1">The 6:45am school rush</button>
-    <button role="tab" aria-selected="false" data-k="2">Still awake at 11pm</button>
-    <button role="tab" aria-selected="false" data-k="3">The same 3 foods, every meal</button>
-   </div>
-   <div class="try-card" role="tabpanel" aria-live="polite">
-    <img class="tc-img" src="/e/assets/t-meltdown.webp" alt="A tired mother sits beside her son on the floor" loading="lazy">
+  <p class="t2-sub">Tap one to see a first goal.</p>
+  <div class="try-btns" role="tablist" aria-label="Hard moments">
+   <button role="tab" aria-selected="true" data-k="0">6pm meltdown</button>
+   <button role="tab" aria-selected="false" data-k="1">6:45am school rush</button>
+   <button role="tab" aria-selected="false" data-k="2">Awake at 11pm</button>
+   <button role="tab" aria-selected="false" data-k="3">Same 3 foods</button>
+  </div>
+  <div class="try-card" role="tabpanel" aria-live="polite">
+   <img class="tc-img" src="/e/assets/t-meltdown.webp" alt="A tired mother sits beside her son on the floor" width="800" height="497" loading="lazy" decoding="async">
+   <div>
     <p class="tc-label">Goal 1 could&nbsp;be</p>
     <h3 class="tc-goal">A calmer&nbsp;6pm</h3>
-    <p class="tc-label">First&nbsp;step</p>
-    <p class="tc-step">A quiet 10-minute snack at 5:45pm, then one picture card that shows what comes next. Same time, every&nbsp;day.</p>
-    <p class="tc-done"><i class="done on" aria-hidden="true"></i>Tick the Done box each day it&nbsp;works</p>
-    <p class="tc-note">An example only. Your child's real goals come from your Family Pattern&nbsp;Review.</p>
-    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
+    <p class="t2-step"><b>First step</b> <span class="tc-step">A quiet 10-minute snack at 5:45pm, then one picture card that shows what comes next. Same time, every&nbsp;day.</span></p>
+    <p class="tc-note">An example. Your child's real goals come from your Family Pattern&nbsp;Review.</p>
    </div>
   </div>
  </div>
@@ -621,18 +753,18 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
   <h2>What your child's roadmap can&nbsp;cover</h2>
   <p class="sub">I build the roadmap and guide the adults who carry it out at home, in school and in therapy. Every roadmap follows your child's needs and strengths. Most families start with two or three of&nbsp;these.</p>
   <div class="tiles">
-   <figure><img src="/e/assets/plan-cards.webp" alt="A girl matching cards at a table with her mother" loading="lazy"><figcaption>Reading, writing and&nbsp;maths</figcaption></figure>
-   <figure><img src="/e/assets/prog-floor.webp" alt="A young boy and his sister playing together on the floor" loading="lazy"><figcaption>Asking for what they&nbsp;need</figcaption></figure>
-   <figure><img src="/e/assets/i-bag.webp" alt="Two children walking to school with backpacks" loading="lazy"><figcaption>Getting ready for&nbsp;school</figcaption></figure>
-   <figure><img src="/e/assets/i-breakfast.webp" alt="Breakfast plates on a table" loading="lazy"><figcaption>Daily&nbsp;routines</figcaption></figure>
-   <figure><img src="/e/assets/i-hands.webp" alt="An adult helping a child wash their hands" loading="lazy"><figcaption>Self-care and&nbsp;toileting</figcaption></figure>
-   <figure><img src="/e/assets/s-eat.webp" alt="A plate of rice and chicken" loading="lazy"><figcaption>Eating new&nbsp;foods</figcaption></figure>
-   <figure><img src="/e/assets/s-sleep.webp" alt="Pillows on a bed" loading="lazy"><figcaption>Sleep</figcaption></figure>
-   <figure><img src="/e/assets/s-play.webp" alt="Two girls sharing a snack at a playground" loading="lazy"><figcaption>Play and&nbsp;friends</figcaption></figure>
-   <figure><img src="/e/assets/s-shop.webp" alt="A woman shopping in a small grocery store" loading="lazy"><figcaption>Going&nbsp;out</figcaption></figure>
-   <figure><img src="/e/assets/s-tablet.webp" alt="A boy using a tablet on the sofa" loading="lazy"><figcaption>Screen&nbsp;time</figcaption></figure>
+   <figure><img src="/e/assets/plan-cards.webp" alt="A girl matching cards at a table with her mother" loading="lazy" width="800" height="600"><figcaption>Reading, writing and&nbsp;maths</figcaption></figure>
+   <figure><img src="/e/assets/prog-floor.webp" alt="A young boy and his sister playing together on the floor" loading="lazy" width="800" height="1198"><figcaption>Asking for what they&nbsp;need</figcaption></figure>
+   <figure><img src="/e/assets/i-bag.webp" alt="Two children walking to school with backpacks" loading="lazy" width="320" height="320"><figcaption>Getting ready for&nbsp;school</figcaption></figure>
+   <figure><img src="/e/assets/i-breakfast.webp" alt="Breakfast plates on a table" loading="lazy" width="320" height="320"><figcaption>Daily&nbsp;routines</figcaption></figure>
+   <figure><img src="/e/assets/i-hands.webp" alt="An adult helping a child wash their hands" loading="lazy" width="320" height="320"><figcaption>Self-care and&nbsp;toileting</figcaption></figure>
+   <figure><img src="/e/assets/s-eat.webp" alt="A plate of rice and chicken" loading="lazy" width="320" height="320"><figcaption>Eating new&nbsp;foods</figcaption></figure>
+   <figure><img src="/e/assets/s-sleep.webp" alt="Pillows on a bed" loading="lazy" width="320" height="320"><figcaption>Sleep</figcaption></figure>
+   <figure><img src="/e/assets/s-play.webp" alt="Two girls sharing a snack at a playground" loading="lazy" width="320" height="320"><figcaption>Play and&nbsp;friends</figcaption></figure>
+   <figure><img src="/e/assets/s-shop.webp" alt="A woman shopping in a small grocery store" loading="lazy" width="320" height="320"><figcaption>Going&nbsp;out</figcaption></figure>
+   <figure><img src="/e/assets/s-tablet.webp" alt="A boy using a tablet on the sofa" loading="lazy" width="320" height="320"><figcaption>Screen&nbsp;time</figcaption></figure>
   </div>
-  <div class="teen"><img src="/e/assets/i-dress.webp" alt="Clothes laid out ready for the day" loading="lazy"><div><h3>For teens, 13 to&nbsp;18</h3><p>Puberty and growing up, privacy and personal care, and the everyday skills adult life needs: money, travel and getting through the day without&nbsp;you.</p></div></div>
+  <div class="teen"><img src="/e/assets/i-dress.webp" alt="Clothes laid out ready for the day" loading="lazy" width="320" height="320"><div><h3>For teens, 13 to&nbsp;18</h3><p>Puberty and growing up, privacy and personal care, and the everyday skills adult life needs: money, travel and getting through the day without&nbsp;you.</p></div></div>
  </div>
 </section>
 
@@ -655,37 +787,45 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
  </div>
 </section>
 
+<section class="rm" id="roadmap">
+ <div class="wrap">
+  <h2>Your first 90&nbsp;days</h2>
+  <p class="rm-sub">What happens at each step, and what you&nbsp;get.</p>
+  <ol class="rm-tl">
+   <li><em>Week 1</em><b>Family Pattern&nbsp;Review</b><span>A video call, short home videos and, in the Klang Valley, a home&nbsp;visit.</span><i>You get: when and where the hard moments&nbsp;happen</i></li>
+   <li><em>Week 2</em><b>Your 90&#8209;Day Home&nbsp;Roadmap</b><span>3 goals with dates, and simple steps for everyone at&nbsp;home.</span><i>You get: picture steps and a Done&nbsp;box</i></li>
+   <li><em>Every month</em><b>Advisory session and team&nbsp;update</b><span>45 minutes with me, then one written update for your therapist and&nbsp;school.</span><i>You get: WhatsApp answers within 24&nbsp;hours</i></li>
+   <li><em>Day 90</em><b>Quarterly Team&nbsp;Review</b><span>Therapy, school and home look at what changed together.</span><i>You get: your next 3&nbsp;goals</i></li>
+  </ol>
+  <figure class="rm-page">
+   <img src="/e/assets/sample-plan.webp" alt="A sample afternoon plan page with four picture cards and a Done box" width="1075" height="856" loading="lazy" decoding="async">
+   <figcaption><h3>Inside your&nbsp;roadmap</h3><p>Picture steps your child can follow alone, clear words for every adult at home, and a Done box so progress is easy to&nbsp;see.</p><small>A real page, with the child's name taken off. Strategies draw on research-backed practices for autism (NCAEP,&nbsp;2020).</small></figcaption>
+  </figure>
+ </div>
+</section>
+
 <section class="offer" id="advisory">
- <div class="wrap" id="home-support">
+ <div class="wrap a2" id="home-support">
   <div>
    <h2>Private Family&nbsp;Advisory</h2>
-   <p class="sub">One adviser alongside your child's whole team, 90 days at a&nbsp;time.</p>
-   <p class="who">For busy parents who want an expert to lead, not another to-do&nbsp;list.</p>
-   <p class="decide-o">Every recommendation starts from what I observe in your home, and changes only when your weekly tick sheet shows it should. My strategies draw on the research-backed practices for autism (NCAEP,&nbsp;2020).</p>
-  </div>
-  <div>
-   <ul>
-    <li><b>Family Pattern&nbsp;Review</b><span>In week 1, through a video call, short home videos and, in the Klang Valley, a home visit, we map when and where the hard moments happen, so everyone responds the same&nbsp;way.</span></li>
-    <li><b>90&#8209;Day Home&nbsp;Roadmap</b><span>In week 2, everyone at home gets the same 3 goals, with dates, and what to&nbsp;do.</span></li>
-    <li><b>Monthly Advisory&nbsp;Session</b><span>45 minutes each month. You always know the next&nbsp;step.</span></li>
-    <li><b>Priority WhatsApp&nbsp;access</b><span>An answer within 24 hours when something goes&nbsp;wrong.</span></li>
-    <li><b>One update for the whole&nbsp;team</b><span>Each month I send your therapist and school one written roadmap update, so you stop passing&nbsp;messages.</span></li>
-    <li><b>Hand-picked introductions</b><span>Less searching for the right therapist or&nbsp;teacher.</span></li>
-    <li><b>Quarterly Team&nbsp;Review</b><span>On day 90, therapy, school and home look at what changed and agree the next 3&nbsp;goals.</span></li>
-   </ul>
-   <p class="note">I lead every roadmap myself, so I take up to 4 new families each quarter, after a private consultation. From RM4,800 per 90&nbsp;days.</p>
-   <p class="promise"><b>My promise:</b> if none of your 3 goals has moved on your tick sheet by Day 90, I advise your family for the next month at no&nbsp;fee.</p>
+   <p class="a2-sub">For parents who want one expert leading their child's whole team, 90 days at a&nbsp;time.</p>
+   <p class="a2-price">From RM4,800 <span>per 90&nbsp;days</span></p>
+   <p class="a2-note">Up to 4 new families each quarter, after a private&nbsp;consultation.</p>
    <a class="btn" href="https://cal.com/autismpathwaysconsulting/first-step-call" target="_blank" rel="noopener">Request a private&nbsp;consultation<span class="vh"> (opens in a new tab)</span></a>
   </div>
-  <figure class="sample">
-   <div class="paper"><img src="/e/assets/sample-plan.webp" alt="A sample afternoon plan page with four picture cards and a Done box" loading="lazy" decoding="async"></div>
-   <figcaption>
-    <h3>Inside your 90&#8209;Day Home&nbsp;Roadmap</h3>
-    <p>Every page is made for your child, and is simple enough for anyone at home to&nbsp;follow.</p>
-    <ul><li>Picture steps your child can follow&nbsp;alone</li><li>Clear words for parents, helpers and&nbsp;grandparents</li><li>A Done box, so progress is easy to&nbsp;see</li></ul>
-    <small>A real page from a 90&#8209;Day Home Roadmap, with the child's name taken off.</small>
-   </figcaption>
-  </figure>
+  <div>
+   <p class="a2-lab">What you&nbsp;receive</p>
+   <ul class="a2-list">
+    <li>Family Pattern Review, with a home visit in the Klang&nbsp;Valley</li>
+    <li>90&#8209;Day Home Roadmap with 3&nbsp;goals</li>
+    <li>A 45&#8209;minute advisory session each&nbsp;month</li>
+    <li>Priority WhatsApp, answered within 24&nbsp;hours</li>
+    <li>A monthly update for your therapist and&nbsp;school</li>
+    <li>Hand-picked therapist and teacher&nbsp;introductions</li>
+    <li>Quarterly Team Review on day&nbsp;90</li>
+   </ul>
+   <p class="a2-promise"><b>My promise:</b> if none of your 3 goals has moved on your tick sheet by Day 90, I advise your family for the next month at no&nbsp;fee.</p>
+  </div>
  </div>
 </section>
 
@@ -709,7 +849,7 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
  </div>
 </section>
 <section class="final begin" id="contact">
- <img loading="lazy" decoding="async" src="/e/assets/call-dad-son.webp" alt="A father and his son looking at a tablet together">
+ <img loading="lazy" decoding="async" src="/e/assets/call-dad-son.webp" alt="A father and his son looking at a tablet together" width="960" height="720">
  <div class="wrap">
   <h2>Give your child's team one plan, and one person leading&nbsp;it</h2>
   <ol>
@@ -732,11 +872,9 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
  </div>
 </footer>
 <script src="/e/assets/js/gsap.min.js"></script>
-<script src="/e/assets/js/ScrollTrigger.min.js"></script>
 <script>
 (function(){
  if(!window.gsap)return;
- gsap.registerPlugin(ScrollTrigger);
  var mm=gsap.matchMedia();
  mm.add("(prefers-reduced-motion: no-preference)",function(){
   var h=gsap.timeline({defaults:{ease:"power3.out"}});
@@ -768,11 +906,11 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
   if(j===undefined)return;e.preventDefault();j=(j+n)%n;btns[j].focus();btns[j].click();});
  b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;
  });
- // Done boxes tick as each 90-day step scrolls into view
- var boxes=document.querySelectorAll('.how ol.tl .done');
- if(calm||!('IntersectionObserver' in window)){return;}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -35% 0px'});
- boxes.forEach(function(x,i){x.style.transitionDelay=(i*0.15)+'s';io.observe(x)});
+ // Roadmap line draws once when the section comes into view
+ var rm=document.querySelector('.rm-tl');
+ if(!rm)return; if(calm||!('IntersectionObserver' in window)){rm.classList.add('in');return;}
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){rm.classList.add('in');io.disconnect()}},{rootMargin:'0px 0px -25% 0px'});
+ io.observe(rm);
 })();
 </script>
 <script>
