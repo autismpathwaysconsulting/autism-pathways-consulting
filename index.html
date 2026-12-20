@@ -710,6 +710,38 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 }
 
 </style>
+<style>
+/* 20 Dec booking steps draft */
+.car-nav>button{display:grid;place-items:center;padding:0}
+.offer .a2 .a2-list li::before{top:calc(14px + .5em - 4px)}
+.a2-pics{display:grid;grid-template-columns:2fr 3fr;gap:var(--s-2);align-items:end;margin:0 0 var(--s-4)}
+.a2-pics img{display:block;width:100%;height:auto;border-radius:16px}
+.a2-pics img:first-child{aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
+.a2-pics img:last-child{background:var(--cream);padding:var(--s-1);box-sizing:border-box}
+dialog.bk{margin:auto;inset:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:24px;background:var(--cream);color:var(--ink)}
+dialog.bk::backdrop{background:rgba(15,59,66,.6)}
+.bk-in{padding:var(--s-3)}
+.bk-top{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-3)}
+.bk-prog{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-1);margin:0}
+.bk-prog i{height:4px;border-radius:2px;background:var(--line)}
+.bk-prog i.on{background:var(--night)}
+.bk-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+.bk-step{border:0;margin:0;padding:0;min-width:0}
+.bk-step legend{font:400 27px/1.2 "Young Serif",Georgia,serif;color:var(--night);margin-bottom:var(--s-3);padding:0}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1)}
+.bk-card{display:flex;align-items:center;gap:var(--s-2);min-height:64px;padding:var(--s-2);border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 18px/1.25 Outfit,sans-serif;text-align:left;cursor:pointer}
+.bk-card svg{flex:none;color:var(--accent)}
+.bk-card:hover,.bk-card:focus-visible{border-color:var(--night)}
+.bk-step label{display:block;font:500 15px/1.4 Outfit,sans-serif;margin-bottom:var(--s-2)}
+.bk-step input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font:400 18px Outfit,sans-serif;background:#fff}
+.bk-priv{font-size:15px!important;color:var(--soft);margin:0 0 var(--s-2)}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s-3)}
+.bk-nav button{min-height:44px;padding:10px 16px;border:0;background:none;font:500 18px Outfit,sans-serif;color:var(--soft);cursor:pointer}
+.bk-nav .bk-go{background:var(--gold);color:var(--ink);border-radius:999px;padding:12px 24px}
+@media(prefers-reduced-motion:no-preference){dialog.bk[open]{animation:bkin .25s ease-out}@keyframes bkin{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:480px){.bk-grid{grid-template-columns:1fr}.bk-step legend{font-size:22px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -759,7 +791,7 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
  </div>
 </section>
 
-<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="sl"><h3>Less time getting him to&nbsp;classes</h3><blockquote class="sl-q">&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to&nbsp;classes.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> One routine the whole family&nbsp;followed</p><p class="sl-who">Mother of a primary school boy, Malaysia, August 2026. Shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="sl"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote class="sl-q">&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an&nbsp;hour.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> Space to calm down, and naming his&nbsp;feelings</p><p class="sl-who">Mother of a school-age boy, Malaysia, 2026. 4 online sessions. Parent-reported, shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="sl"><h3>Years,&nbsp;not&nbsp;weeks</h3><p class="sl-q">One boy didn't speak when we started. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="sl-chg"><b>What helped</b> Stories, phonics and short videos, alongside his speech&nbsp;therapist</p><p class="sl-who">Told by CJ, with the family's permission. I don't promise&nbsp;speech.</p></article></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story">&larr;</button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story">&rarr;</button></div></div></div></section>
+<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="sl"><h3>Less time getting him to&nbsp;classes</h3><blockquote class="sl-q">&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to&nbsp;classes.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> One routine the whole family&nbsp;followed</p><p class="sl-who">Mother of a primary school boy, Malaysia, August 2026. Shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="sl"><h3>Shorter meltdowns in&nbsp;4&nbsp;months</h3><blockquote class="sl-q">&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an&nbsp;hour.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> Space to calm down, and naming his&nbsp;feelings</p><p class="sl-who">Mother of a school-age boy, Malaysia, 2026. 4 online sessions. Parent-reported, shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="sl"><h3>Years,&nbsp;not&nbsp;weeks</h3><p class="sl-q">One boy didn't speak when we started. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="sl-chg"><b>What helped</b> Stories, phonics and short videos, alongside his speech&nbsp;therapist</p><p class="sl-who">Told by CJ, with the family's permission. I don't promise&nbsp;speech.</p></article></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div></div></div></section>
 
 <section class="try" id="try">
  <div class="wrap t2">
@@ -842,6 +874,7 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 <section class="offer" id="advisory">
  <div class="wrap a2" id="home-support">
   <div>
+   <div class="a2-pics"><img src="/e/assets/cj-halfbody.webp" alt="CJ Lim in a dark suit" width="900" height="1351" loading="lazy" decoding="async"><img src="/e/assets/sample-plan.webp" alt="A real roadmap page with picture steps and a Done box" width="1075" height="856" loading="lazy" decoding="async"></div>
    <h2>Private Family&nbsp;Advisory</h2>
    <p class="a2-sub">For parents who want one expert leading their child's whole team, 90 days at a&nbsp;time.</p>
    <p class="a2-price">From RM4,800 <span>per 90&nbsp;days</span></p>
@@ -898,6 +931,8 @@ main .offer a.btn{color:var(--cream)!important;border:2px solid var(--cream)}
 </section>
 </main>
 
+
+<dialog class="bk" aria-labelledby="bk-t"><form method="dialog" class="bk-in"><div class="bk-top"><p class="bk-prog" aria-hidden="true"><i></i><i></i><i></i><i></i></p><button type="submit" class="bk-x" value="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><fieldset class="bk-step" data-k="age"><legend id="bk-t">How old is your child?</legend><div class="bk-grid"><button type="button" class="bk-card" data-v="5 to 8"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM8 20c0-3 1.8-5.5 4-5.5s4 2.5 4 5.5"/></svg><span>5 to 8</span></button><button type="button" class="bk-card" data-v="9 to 12"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM8 20c0-3 1.8-5.5 4-5.5s4 2.5 4 5.5"/></svg><span>9 to 12</span></button><button type="button" class="bk-card" data-v="13 to 18"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 110 6 3 3 0 010-6zM6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg><span>13 to 18</span></button></div><div class="bk-nav"><span></span><button type="button" class="bk-skip">Skip</button></div></fieldset><fieldset class="bk-step" data-k="worry" hidden><legend>What worries you most right now?</legend><div class="bk-grid"><button type="button" class="bk-card" data-v="Meltdowns"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg><span>Meltdowns</span></button><button type="button" class="bk-card" data-v="Routines and mornings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v2M12 18v2M4 12h2M18 12h2M7 7l1.5 1.5M15.5 15.5L17 17M12 9a3 3 0 100 6 3 3 0 000-6"/></svg><span>Routines and mornings</span></button><button type="button" class="bk-card" data-v="School"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5-9-5zM7 12v5l5 3 5-3v-5"/></svg><span>School</span></button><button type="button" class="bk-card" data-v="Talking and understanding"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg><span>Talking and understanding</span></button><button type="button" class="bk-card" data-v="Teen years"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 110 6 3 3 0 010-6zM6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg><span>Teen years</span></button><button type="button" class="bk-card" data-v="Something else"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg><span>Something else</span></button></div><div class="bk-nav"><button type="button" class="bk-back">Back</button><button type="button" class="bk-skip">Skip</button></div></fieldset><fieldset class="bk-step" data-k="now" hidden><legend>What is in place now?</legend><div class="bk-grid"><button type="button" class="bk-card" data-v="A therapy centre" data-team="A centre"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11M10 20v-5h4v5"/></svg><span>A therapy centre</span></button><button type="button" class="bk-card" data-v="A centre with its own consultant" data-team="A centre"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a3 3 0 106 0 3 3 0 00-6 0M4 20c0-3 3-5 8-5s8 2 8 5"/></svg><span>A centre with its own consultant</span></button><button type="button" class="bk-card" data-v="Learning at home" data-team="A home teacher or helper"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Learning at home</span></button><button type="button" class="bk-card" data-v="Nothing yet" data-team="No one yet"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg><span>Nothing yet</span></button></div><div class="bk-nav"><button type="button" class="bk-back">Back</button><button type="button" class="bk-skip">Skip</button></div></fieldset><fieldset class="bk-step" data-k="you" hidden><legend>Your name and WhatsApp</legend><label>Your name<input name="name" autocomplete="name" required></label><label>WhatsApp number<input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 6789" required></label><p class="bk-priv">Your answers only go to CJ, to prepare for your consultation.</p><div class="bk-nav"><button type="button" class="bk-back">Back</button><button type="button" class="bk-go">Choose a time<span class="vh"> (opens in a new tab)</span></button></div></fieldset></form></dialog>
 <footer>
  <div class="wrap">
   <div class="cols">
@@ -957,6 +992,25 @@ document.querySelector('.car-prev').onclick=function(){go(at-1)};document.queryS
 d.forEach(function(b,i){b.onclick=function(){go(i)}});
 function settle(){at=cur();mark(at)}if('onscrollend' in window){t.addEventListener('scrollend',settle)}else{var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(settle,150)},{passive:true})}
 t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});})();
+</script>
+<script>
+(function(){
+ var d=document.querySelector('dialog.bk');if(!d||!d.showModal)return;
+ var CAL='https://cal.com/autismpathwaysconsulting/first-step-call',steps=[].slice.call(d.querySelectorAll('.bk-step')),bars=d.querySelectorAll('.bk-prog i'),a={},at=0;
+ function show(i){at=i;steps.forEach(function(s,j){s.hidden=j!==i});[].forEach.call(bars,function(b,j){b.className=j<=i?'on':''});var f=steps[i].querySelector('button.bk-card,input');if(f)f.focus()}
+ function next(){show(Math.min(at+1,steps.length-1))}
+ function phone(v){v=v.replace(/[^\d+]/g,'');if(v[0]==='+')return v;if(v.slice(0,2)==='60')return '+'+v;if(v[0]==='0')return '+60'+v.slice(1);return v}
+ [].filter.call(document.links,function(l){return l.href===CAL}).forEach(function(l){l.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();a={};d.querySelector('form').reset();show(0);d.showModal()})});
+ d.addEventListener('click',function(e){var c=e.target.closest('.bk-card');
+  if(c){var k=c.closest('.bk-step').dataset.k;a[k]=c.dataset.v;if(c.dataset.team)a.team=c.dataset.team;next();return}
+  if(e.target.closest('.bk-skip')){next();return}
+  if(e.target.closest('.bk-back')){show(Math.max(at-1,0));return}
+  if(e.target.closest('.bk-go')){var n=d.querySelector('[name=name]'),w=d.querySelector('[name=wa]');
+   var q=new URLSearchParams();if(n.value.trim())q.set('name',n.value.trim());if(w.value.trim())q.set('attendeePhoneNumber',phone(w.value));
+   if(a.age)q.set('title',a.age);if(a.worry)q.set('question',a.worry+(a.now?' (now: '+a.now+')':''));if(a.team)q.set('team',a.team);
+   window.open(CAL+(q.toString()?'?'+q:''),'_blank','noopener');d.close();return}
+  if(e.target===d)d.close()});
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c750908318848459fde353678a080a6"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
