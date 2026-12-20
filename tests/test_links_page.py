@@ -50,6 +50,10 @@ class LinksPage(unittest.TestCase):
                 self.assertIn('content="noindex,nofollow"', page)
                 self.assertIn(f"/go/{name}\n  Cache-Control", headers)
 
+    def test_booking_page_never_says_coaching(self):
+        page = (ROOT / "go" / "first-step-call.html").read_text(encoding="utf-8")
+        self.assertNotIn("coaching", page.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
