@@ -10,7 +10,7 @@ class DemandValidationTests(unittest.TestCase):
   s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
   self.assertIn('Request a private&nbsp;consultation',hero)
   hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
-  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call','/privacy'})
+  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call','/privacy','/terms','/cancellation-policy'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
   for page in ['index.html','parents.html','pay/index.html','terms.html']:
