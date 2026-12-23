@@ -25,7 +25,7 @@ UNAPPROVED_PAYMENT = re.compile(r"paypal|stripe|crypto", re.I)
 PRICES = {
     "parents.html": ["RM37", "RM57"],
     # schools.html: no prices on the page since 11 Nov 2026; schools ask for a quote
-    "teacher-talk.html": ["RM897", "RM797", "S$297", "USD 197"],
+    # index.html and teacher-talk.html: no prices in this version (see test_no_prices_on_view)
 }
 
 
@@ -73,6 +73,11 @@ class CurrentOffers(unittest.TestCase):
             for price in prices:
                 with self.subTest(page=name, price=price):
                     self.assertIn(price, self.pages[name])
+
+    def test_no_prices_on_view(self):
+        for name in ["index.html", "teacher-talk.html"]:
+            with self.subTest(page=name):
+                self.assertNotRegex(self.pages[name], r"(?:RM|S\$|SGD|USD) ?\d|\$\d")
 
     def test_parents_keeps_the_free_first_step_call(self):
         self.assertIn('href="/go/first-step-call"', self.pages["parents.html"])
