@@ -254,7 +254,6 @@ export const PUBLIC_FILES = Object.freeze([
   "e/assets/s-shop.webp",
   "e/assets/s-sleep.webp",
   "e/assets/s-tablet.webp",
-  "e/assets/sample-plan.webp",
   "e/assets/share.jpg",
   "e/assets/t-bed.webp",
   "e/assets/t-meal.webp",
