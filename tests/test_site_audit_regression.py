@@ -36,8 +36,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertNotIn("calm.autismpathwaysconsulting.com", closing)
         self.assertIn('<a class="audience-primary" href="/go/first-step-call">Book a free call</a>', closing)
         self.assertEqual(closing.count('class="audience-primary"'), 1)
-        self.assertIn("The call is a fit check, not a consultation or assessment.", closing)
-        self.assertIn('id="pattern-session"', read("parents.html"))
+        self.assertIn("Leave with one step to try. Get it in writing within 24 hours.", closing)
 
     def test_quick_check_publication_copy(self):
         landing = read("big-reactions-quick-check.html")
@@ -60,7 +59,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn('.quick-thanks .quick-wrap{max-width:680px}', thanks)
 
     def test_retired_course_pages_redirect(self):
-        for page, target in (("connect/index.html", "/parents"), ("course-waitlist.html", "/parents#home-support"), ("services.html", "/parents")):
+        for page, target in (("connect/index.html", "/"), ("course-waitlist.html", "/#advisory"), ("services.html", "/"), ("parents.html", "/")):
             with self.subTest(page=page):
                 source = read(page)
                 self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}">', source)
@@ -83,7 +82,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn("genuine submission", source)
 
     def test_cross_page_fragment_destinations(self):
-        for page in ("index.html", "parents.html", "schools.html", "teacher-talk.html", "resources.html", "connect/index.html", "course-waitlist.html"):
+        for page in ("index.html", "schools.html", "teacher-talk.html", "resources.html", "connect/index.html", "course-waitlist.html"):
             for href in re.findall(r'href="(/[^\"]*#[^\"]+)"', read(page)):
                 with self.subTest(page=page, href=href):
                     url = urlsplit(href)

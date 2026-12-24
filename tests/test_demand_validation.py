@@ -10,10 +10,10 @@ class DemandValidationTests(unittest.TestCase):
   s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
   self.assertIn('Request a private&nbsp;consultation',hero)
   hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
-  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call'})
+  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call','/big-reactions-quick-check','/privacy','/terms','/cancellation-policy'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
-  for page in ['index.html','parents.html','pay/index.html','terms.html']:
+  for page in ['index.html','pay/index.html','terms.html']:
    s=(R/page).read_text()
    for text in ['12 weeks','Eight 60-minute','Family Playbook','home visits','3 monthly payments','Singapore and other countries: Wise']:self.assertNotIn(text,s,page)
  def test_terms_publish_no_prices(self):
@@ -22,29 +22,17 @@ class DemandValidationTests(unittest.TestCase):
   s=(R/'terms.html').read_text()
   self.assertIsNone(re.search(r"RM ?\d|S\$ ?\d|USD ?\d",s))
   self.assertIn('CJ shares them on the call or sends your organisation a written quote',s)
- def test_parent_route_order_and_offer_details(self):
-  s=(R/'parents.html').read_text()
-  # RM37 and RM57 sections stay in the source but hidden during the freeze (CJ, 11 Nov 2026)
-  for i in ['pattern-finder','pattern-session']:self.assertIn('<section hidden class="demand-section" id="'+i+'"',s)
-  ids=[s.index('id="'+i+'"') for i in ['home-support','quick-check','pattern-finder','pattern-session','parent-questions','first-step-call']]
-  self.assertEqual(ids,sorted(ids))
-  for text in ['RM37 on Etsy','RM57 · Live online group','Coming soon. Dates go to Quick Check email subscribers first.','Fees are shared privately, before you decide. Nothing is paid before your first session.','Four online sessions over 6 weeks','Book a free call',PAY]:self.assertIn(text,s)
-  promises=s[s.index('class="parent-promises"'):s.index('id="pattern-finder"')]
-  for text in ['What you can count on','Same day','Session notes after every session','48 hours','Your written plan after the last session','7 days','To tell CJ session 1 is not right, and pay nothing']:self.assertIn(text,promises)
-  # Full inclusions live in one FAQ answer (CJ, 11 Nov 2026: the long lists looked messy)
-  faq=s[s.index('id="parent-questions"'):]
-  for text in ['WhatsApp replies the same working day, for the 6 weeks and a settling month after.','up to 2 more sessions at no cost','in English or Bahasa Malaysia']:self.assertIn(text,faq)
-  # The Home Support price is shared on the call, not on any public page
-  for page in ['parents.html','pay/index.html','terms.html','index.html']:
+ def test_programme_prices_stay_off_public_pages(self):
+  # Old parents page retired 24 Dec 2026; it now sends visitors to the home page
+  for page in ['pay/index.html','terms.html','index.html']:
    for price in ['RM1,797','RM4,997','RM7,997','RM4,998','RM7,998','SGD 1,800']:self.assertNotIn(price,(R/page).read_text())
-  for text in ['<form','parent-strategy-session','/pay/350','One-Concern','RM350','Founding Live Session','/connect']:self.assertNotIn(text,s)
  def test_retired_routes_redirect_without_forms(self):
-  for page,target in [('start.html','/'),('programmes.html','/'),('services.html','/parents'),('course-waitlist.html','/parents#home-support'),('connect/index.html','/parents')]:
+  for page,target in [('start.html','/'),('programmes.html','/'),('services.html','/'),('parents.html','/'),('course-waitlist.html','/#advisory'),('connect/index.html','/')]:
    s=(R/page).read_text()
    self.assertIn('http-equiv="refresh" content="0; url='+target+'"',s)
    for text in ['<form','<iframe','checkout','sibforms.com']:self.assertNotIn(text,s)
   redirects=(R/'_redirects').read_text()
-  for rule in ['/programmes /           301','/start      /           301','/services   /parents    301']:self.assertIn(rule,redirects)
+  for rule in ['/programmes /           301','/start      /           301','/services   /           301','/parents    /           301']:self.assertIn(rule,redirects)
   self.assertLess(redirects.index('/services'),redirects.index('/*'))
  def test_indexable_resource_and_private_fulfilment(self):
   import xml.etree.ElementTree as ET
@@ -54,5 +42,5 @@ class DemandValidationTests(unittest.TestCase):
   urls=[x.text for x in ET.parse(R/'sitemap.xml').iter() if x.tag.endswith('}loc')]
   self.assertIn('https://autismpathwaysconsulting.com/big-reactions-quick-check',urls)
   self.assertIn('https://autismpathwaysconsulting.com/teacher-talk',urls)
-  for retired in ['services','start','programmes','course-waitlist','connect','thank-you-big-reactions']:
+  for retired in ['services','parents','start','programmes','course-waitlist','connect','thank-you-big-reactions']:
    self.assertNotIn('https://autismpathwaysconsulting.com/'+retired,urls)

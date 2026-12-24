@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REDIRECTS = {
     "guide": "/big-reactions-quick-check#get-the-check",
     "toolkit": "https://www.etsy.com/listing/4590236884/autism-parent-pattern-finder-toolkit-big",
-    "apply": "/parents#home-support",
+    "apply": "/#advisory",
     "calm": "https://calm.autismpathwaysconsulting.com",
 }
 
