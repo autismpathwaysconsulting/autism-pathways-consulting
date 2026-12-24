@@ -3,6 +3,7 @@
 /booking-confirmed-session/ /booking-confirmed-session.html 302
 /programmes /           301
 /start      /           301
-/services   /parents    301
+/services   /           301
+/parents    /           301
 /APC-Big-Reactions-Quick-Check.pdf /big-reactions-quick-check 301
 /*          /404.html      404

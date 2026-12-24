@@ -12,7 +12,7 @@ const [ctaHref,ctaLabel]=config.cta;
 const cta=current=>`<a class="apc-shell-start" href="${ctaHref}"${current?' aria-current="page"':''}><span class="apc-cta-long">${ctaLabel}</span><span class="apc-cta-short">Free call</span></a>`;
 const [legal,scope]=config.footer;
 // The footer keeps every audience page and the free Quick Check, whatever the header menu shows.
-const pages=[['/about','About CJ'],['/parents','For Parents'],['/schools','For Centres and Schools'],['/teacher-talk','Teacher Talk'],['/resources','Resources']];
+const pages=[['/about','About CJ'],['/','For Parents'],['/schools','For Centres and Schools'],['/teacher-talk','Teacher Talk'],['/resources','Resources']];
 const explore=[...pages,['/big-reactions-quick-check','Free Quick Check']];
 const policies=[['/privacy','Privacy Policy'],['/terms','Terms and Conditions'],['/cancellation-policy','Cancellation Policy'],['/disclaimer','Disclaimer']];
 // Every public page carries the company line and the scope paragraph; main pages keep the link columns.
@@ -39,8 +39,8 @@ for(const file of PUBLIC_FILES.filter(p=>p.endsWith('.html')&&!p.startsWith('con
  let next=old.replace(/<button class="apc-nav-toggle"[\s\S]*?<\/button>(?:<script>[^<]*<\/script>)?/g,'');
  next=next.replace(/<nav class="apc-shell-nav"[\s\S]*?<\/nav>/g,toggle+nav);
  next=next.replace(/<a class="apc-shell-start"[^>]*>[\s\S]*?<\/a>/g,cta(false));
- // Retired routes: educator training moved to /teacher-talk, everything else under /services to /parents.
- next=next.replace(/href="\/services#educator-training"/g,'href="/teacher-talk"').replace(/href="\/services(#[^"]*)?"/g,'href="/parents"');
+ // Retired routes: educator training moved to /teacher-talk, everything else under /services to the home page.
+ next=next.replace(/href="\/services#educator-training"/g,'href="/teacher-talk"').replace(/href="\/services(#[^"]*)?"/g,'href="/"');
  next=next.replace(/APC Calm(?: Companion)?(?![\w])/g,'APC Calm App').replace(/APC Calm App App/g,'APC Calm App');
  next=next.replace(/<footer class="apc-footer apc-footer-minimal">[\s\S]*?<\/footer>/g,minimalFooter);
  next=next.replace(/<footer class="apc-footer">[\s\S]*?<\/footer>/g,mainFooter);

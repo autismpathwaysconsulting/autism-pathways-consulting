@@ -39,7 +39,7 @@ class ResourcesCleanup(unittest.TestCase):
         self.assertNotIn('guide-mornings-480.webp',source)
         self.assertNotRegex(source,r'href="[^"]*(?:/pay|parent-strategy-session)')
         self.assertIn('A diagnosis is not required',source)
-        self.assertIn('The call is a fit check, not consultation, advice, assessment, diagnosis, or therapy.',source)
+        self.assertIn('The call is parent education, not an assessment, a diagnosis or therapy.',source)
         self.assertIn('APC works with you, not instead of the therapists your child is already seeing.',source)
 
     def test_teacher_talk_keeps_hanen_wording(self):

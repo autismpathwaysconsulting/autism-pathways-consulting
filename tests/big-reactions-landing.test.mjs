@@ -54,27 +54,6 @@ test('confirmation route starts the same-origin download and keeps a visible fal
   assert.ok((await stat(new URL('APC-Big-Reactions-Quick-Check-iyeandt9.pdf', root))).size > 100000);
 });
 
-test('Pattern Finder block preserves the approved parent copy and one verified listing destination', async () => {
-  const parents = await source('parents.html');
-  const block = parents.match(/<section[^>]*id="pattern-finder"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(block, 'parent page has a dedicated Pattern Finder block');
-  for (const copy of [
-    'When the same difficult moment keeps happening',
-    'Compare a few everyday occasions, notice what repeats and what differs, then choose one manageable change to your response or the surroundings.',
-    'Overwhelmed? Start with one recurring situation and just two pages.',
-    'View the Big Reactions Pattern Finder',
-  ]) assert.ok(block.includes(copy), copy);
-  const parentHref = block.match(/href="([^"]+)"/)?.[1];
-  assert.equal(parentHref, 'https://autismpathwaysco.etsy.com/listing/4590236884/autism-parent-pattern-finder-toolkit-big', 'preserve the exact approved shop-domain URL');
-  const destination = new URL(parentHref.replaceAll('&amp;', '&'));
-  assert.equal(destination.protocol, 'https:');
-  assert.ok(destination.hostname === 'www.etsy.com' || destination.hostname.endsWith('.etsy.com'));
-  assert.match(destination.pathname, /\/listing\/4590236884(?:\/|$)/);
-  assert.doesNotMatch(block, /target="_blank"/, 'preserve the nearby same-tab link behavior');
-  assert.ok(parents.indexOf('id="quick-check"') < parents.indexOf('id="pattern-finder"'));
-  assert.ok(parents.indexOf('id="pattern-finder"') < parents.indexOf('id="pattern-session"'));
-});
-
 test('Quick Check confirmation drops the Etsy bridge and keeps the download and Pattern Session copy', async () => {
   const html = await source('thank-you-big-reactions.html');
   for (const copy of [

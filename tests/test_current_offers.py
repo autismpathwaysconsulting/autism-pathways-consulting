@@ -23,7 +23,6 @@ DROPPED_OFFERS = re.compile(
 UNAPPROVED_PAYMENT = re.compile(r"paypal|stripe|crypto", re.I)
 
 PRICES = {
-    "parents.html": ["RM37", "RM57"],
     # schools.html: no prices on the page since 11 Nov 2026; schools ask for a quote
     # index.html and teacher-talk.html: no prices in this version (see test_no_prices_on_view)
 }
@@ -64,7 +63,7 @@ class CurrentOffers(unittest.TestCase):
                     self.assertEqual(slug, "first-step-call")
 
     def test_payment_line_sits_beside_booking(self):
-        for name in ["parents.html", "schools.html", "teacher-talk.html", "pay/index.html"]:
+        for name in ["schools.html", "teacher-talk.html", "pay/index.html"]:
             with self.subTest(page=name):
                 self.assertIn(PAYMENT_LINE, re.sub(r"\s+", " ", self.pages[name]))
 
@@ -79,9 +78,10 @@ class CurrentOffers(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertNotRegex(self.pages[name], r"(?:RM|S\$|SGD|USD) ?\d|\$\d")
 
-    def test_parents_keeps_the_free_first_step_call(self):
-        self.assertIn('href="/go/first-step-call"', self.pages["parents.html"])
-        self.assertIn("Free 15-Min First Step Call", self.pages["parents.html"])
+    def test_the_call_promise_is_the_same_everywhere(self):
+        for name in ["links.html", "resources.html", "about.html", "blog.html", "meltdowns.html", "booking-confirmed-call.html"]:
+            with self.subTest(page=name):
+                self.assertIn("Leave with one step to try. Get it in writing within 24 hours.", self.pages[name])
 
     def test_free_call_is_the_header_call_to_action(self):
         for name, html in self.pages.items():
