@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1F2937;--night:#0F3B42;--gold:#D9B07A;--cream:#F7F3EE;--clay:#96482A;--soft:#4A5560;--line:rgba(15,59,66,.18);--serif:"Young Serif",Georgia,serif;--sans:Outfit,system-ui,sans-serif;--lg:22px;--xl:27px;--xxl:40px;--sec:72px}
-@media(min-width:900px){:root{--lg:27px;--xl:40px;--xxl:60px;--sec:96px}}
+:root{--ink:#1F2937;--night:#0F3B42;--gold:#D9B07A;--cream:#F7F3EE;--clay:#96482A;--soft:#4A5560;--line:rgba(15,59,66,.18);--serif:"Young Serif",Georgia,serif;--sans:Outfit,system-ui,sans-serif;--lg:22px;--xl:27px;--xxl:40px;--sec:48px;--bar:56px}
+@media(min-width:900px){:root{--lg:27px;--xl:40px;--xxl:60px;--sec:96px;--bar:68px}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 body{font:400 18px/1.55 var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
 img,svg{display:block}img{max-width:100%;height:auto}
 ol,ul{list-style:none}
@@ -34,57 +34,58 @@ header :focus-visible,.hero :focus-visible,.adv :focus-visible,.end :focus-visib
 .btn:active{transform:scale(.97)}
 .gold{background:var(--gold);color:var(--night)}.dark{background:var(--night);color:#fff}.light{background:#fff;color:var(--night)}
 header{position:sticky;top:0;z-index:10;background:var(--night);color:#fff}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:grid;align-items:center;min-height:48px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--bar)}
+.logo{display:grid;align-items:center;min-height:44px}
 nav{display:flex;gap:32px}nav a{color:#fff;text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:44px;padding:8px 20px;font-size:15px}
-@media(max-width:899px){nav,.hb-long{display:none}}
+@media(max-width:899px){nav,.hb-long{display:none}.logo img{width:auto;height:40px}}
 @media(min-width:900px){.hb-short{display:none}}
 /* first screen */
 .hero{padding:0;background:var(--night);color:#fff}
-.pic img{width:100%;height:clamp(180px,27svh,300px);object-fit:cover;object-position:60% 0}
+.pic img{width:100%;height:clamp(176px,24svh,300px);object-fit:cover;object-position:60% 0}
 .htxt{padding:24px 24px 32px}
 .hero h1{color:#fff;font-size:30px;line-height:1.12}
-.hero p{margin-top:12px;color:#E4ECEC}
-.by{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:15px;line-height:1.35;color:#E4ECEC}
+.hero p{margin-top:16px;color:#E4ECEC}
+.by{display:flex;align-items:center;gap:16px;margin:16px 0 24px;font-size:15px;line-height:1.35;color:#E4ECEC}
 .by img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 14%}
 .by b{display:block;font-weight:500;font-size:18px;color:#fff}
 .hero .btn{width:100%}
 @media(min-width:900px){.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100svh - 68px),760px)}.pic{order:2}.pic img{height:100%;object-position:55% 30%}.htxt{align-self:center;justify-self:end;width:100%;max-width:560px;padding:48px 64px 48px 24px}.hero h1{font-size:52px}.hero p{font-size:22px;line-height:1.45;margin-top:24px}.by{margin:32px 0}.hero .btn{width:auto}}
 /* moments */
 .sub{margin-top:12px;color:var(--soft)}
-.mo-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 16px}
-.mo-tabs button{position:relative;overflow:hidden;border:0;border-radius:16px;padding:0;background:#fff;color:var(--night);font:500 15px/1.2 var(--sans);cursor:pointer;text-align:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
-.mo-tabs img{width:100%;height:76px;object-fit:cover;object-position:50% 40%}
-.mo-tabs span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 2px;letter-spacing:-.02em}
+.mo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 16px}
+.mo-tabs button{position:relative;overflow:hidden;border:0;border-radius:16px;padding:0;background:#fff;color:var(--night);font:500 15px/1.2 var(--sans);cursor:pointer;text-align:left;display:flex;align-items:center;min-height:72px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+.mo-tabs img{flex:none;width:56px;height:72px;object-fit:cover;object-position:50% 40%}
+.mo-tabs span{padding:8px 16px}
+@media(max-width:359px){.mo-tabs img{width:40px}.mo-tabs span{padding:8px;letter-spacing:-.02em}}
 .mo-tabs [aria-selected=true]{background:var(--night);color:#fff}
 .sheet{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(15,59,66,.08),0 12px 32px -12px rgba(15,59,66,.25)}
 .sheet:not([hidden]){animation:sheet .35s ease-out}
 @keyframes sheet{from{opacity:.3;transform:translateY(10px)}}
 .sh-tag{font-size:15px;color:var(--clay);font-weight:500}
-.sheet h3{font-size:var(--lg);margin:4px 0 20px}
-.sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.st{width:100%;height:100%;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 8px;border:2px solid var(--night);border-radius:14px;background:#fff;color:var(--night);font:500 18px/1.2 var(--sans);cursor:pointer;transition:background .2s,transform .15s}
+.sheet h3{font-size:var(--lg);margin:8px 0 16px}
+.sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{width:100%;height:100%;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;border:2px solid var(--night);border-radius:14px;background:#fff;color:var(--night);font:500 18px/1.2 var(--sans);cursor:pointer;transition:background .2s,transform .15s}
 .st b{font-weight:500}.st:active{transform:scale(.97)}
 .st[aria-pressed=true]{background:var(--gold)}
-.sh-done{margin:14px 0 20px;font-size:15px;color:var(--soft);text-align:center}
+.sh-done{margin:16px 0;font-size:15px;color:var(--soft);text-align:center}
 .sheet dl{border-top:1px solid var(--line)}
-.sheet dl div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet dl div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
 .sheet dl div:last-child{border:0;padding-bottom:0}
 .sheet dt{color:var(--clay);font-weight:500}.sheet dd span{display:block;color:var(--soft)}
 .mo-offer{margin-top:40px}
-.mo-offer h3{font-size:var(--lg)}.mo-offer p{margin-top:12px}
-.mo-offer ul{margin:20px 0}.mo-offer li{padding:12px 0;border-top:1px solid var(--line);font-weight:500}
-.mo-offer ul{margin-bottom:0}.mo-offer .btn{margin-top:16px;width:100%}
+.mo-offer h3{font-size:var(--lg)}.mo-offer p{margin-top:16px}
+.mo-offer ul{margin-top:24px}.mo-offer li{padding:16px 0;border-top:1px solid var(--line);font-weight:500}
+.mo-offer .btn{margin-top:16px;width:100%}
 .mo-offer p b{font-weight:500;color:var(--clay)}
-@media(min-width:900px){.mo-tabs{gap:16px;margin:32px 0 24px}.mo-tabs button{font-size:18px;text-align:left}.mo-tabs span{justify-content:flex-start;padding:8px 16px}.mo-tabs img{height:170px}.mo-row{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:center}.mo-offer{margin:0}.sheet{padding:32px}.sheet ol{grid-template-columns:repeat(4,1fr)}.st{min-height:148px}}
+@media(min-width:900px){.mo-tabs{grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 24px}.mo-tabs button{display:block;font-size:18px}.mo-tabs span{display:flex;align-items:center;min-height:52px}.mo-tabs img{width:100%;height:170px}.mo-row{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:center}.mo-offer{margin:0}.sheet{padding:32px}.sheet ol{grid-template-columns:repeat(4,1fr)}.st{min-height:148px}}
 /* stories */
 .story{background:#fff}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:24px}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;scroll-snap-align:start;padding-right:8px}
 .sl h3{font:500 18px/1.4 var(--sans);letter-spacing:0;color:var(--clay)}
-.sl-q{font:400 22px/1.4 var(--serif);color:var(--night);margin:12px 0 20px;max-width:34ch;text-wrap:pretty}
+.sl-q{font:400 22px/1.4 var(--serif);color:var(--night);margin:8px 0 24px;max-width:34ch;text-wrap:pretty}
 .sl-chg b{font-weight:500;display:block;color:var(--clay);font-size:15px}
 .sl-who{margin-top:16px;font-size:15px;color:var(--soft);max-width:52ch}
 .car-nav{display:flex;align-items:center;gap:8px;margin-top:24px}
@@ -112,10 +113,10 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .tl li:not(:last-child)::after{content:"";position:absolute;left:7px;top:14px;height:100%;width:2px;background:var(--gold);transform-origin:0 0;transition:transform .5s ease-out}
 .tl li:nth-child(2)::after{transition-delay:.4s}.tl li:nth-child(3)::after{transition-delay:.8s}
 .tl.wait li::after{transform:scaleY(0)}
-.tl li{position:relative;padding:0 0 28px 36px}
+.tl li{position:relative;padding:0 0 32px 32px}
 .tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold)}
 .tl em{font-style:normal;font-weight:500;color:var(--gold);font-size:18px}
-.tl h3{margin:2px 0 6px}
+.tl h3{margin:0 0 8px}.tl li:last-child{padding-bottom:0}
 .also{max-width:60ch}.also+.also{margin-top:12px}.also b{font-weight:500;color:var(--gold)}.which{margin-top:12px}
 .adv-end{margin-top:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)}
 .price{font:400 34px/1.1 var(--serif);color:#fff;margin-bottom:8px}.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.price span{font:400 18px var(--sans);white-space:nowrap}
@@ -123,24 +124,24 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .adv-end .btn{width:100%}
 @media(min-width:900px){.adv-top{max-width:900px}.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:64px 0 40px}.tl li:not(:last-child)::after{left:0;top:7px;width:calc(100% + 32px);height:2px}.tl.wait li::after{transform:scaleX(0)}.tl li{padding:36px 0 0}.tl li::before{top:0}.adv-end{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:16px;align-items:start}.lim{margin:0;grid-column:1}.promise{margin:0;grid-row:1/4;grid-column:2;font-size:22px;line-height:1.45}.price{font-size:40px}.adv-end .btn{width:auto;justify-self:start}}
 /* one day */
-.one .wrap>div{margin-top:28px}.one p{margin-top:16px}
+.one .wrap>div{margin-top:32px}.one p{margin-top:16px}
 .one img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
 @media(min-width:900px){.one .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.one .wrap>div{margin:0}.one p{font-size:22px}}
 /* questions */
 .faq{background:#fff}
 .faq .wrap>div{margin-top:24px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:500}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:16px 0;font-weight:500}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:12px;height:12px;margin-right:4px;background:linear-gradient(var(--clay),var(--clay)) center/12px 2px no-repeat,linear-gradient(var(--clay),var(--clay)) center/2px 12px no-repeat}
 details[open] summary::after{background:linear-gradient(var(--clay),var(--clay)) center/12px 2px no-repeat}
-details p{padding:0 32px 20px 0;color:var(--soft);max-width:60ch}
+details p{padding:0 32px 24px 0;color:var(--soft);max-width:60ch}
 @media(min-width:900px){.faq .wrap{display:grid;grid-template-columns:1fr 2fr;gap:72px}.faq .wrap>div{margin:0}}
 /* end */
-.end{background:var(--night);color:#fff;padding-bottom:56px}
+.end{background:var(--night);color:#fff;padding-bottom:48px}
 .end h2{color:#fff}
-.end ol{counter-reset:n;margin:28px 0 32px}
-.end li{counter-increment:n;display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.25);line-height:1.4}
+.end ol{counter-reset:n;margin:32px 0}
+.end li{counter-increment:n;display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);line-height:1.4}
 .end li::before{content:counter(n);font:400 22px/1 var(--serif);color:var(--gold);min-width:16px}
 .end .btn{width:100%}
 @media(min-width:900px){.end ol{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:48px 0}.end .btn{width:auto}}
@@ -209,7 +210,7 @@ dialog.bk[open]{animation:bkin .25s ease-out}
    </div><div class="sheet" role="tabpanel" id="sheet-school" aria-labelledby="tab-school">
     <p class="sh-tag">Sample. Not a real&nbsp;family.</p>
     <h3>Out of the door by 7am</h3>
-    <ol><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2.300 2.500-4 2.500S9 6 8 4z"/></svg><b>Get dressed</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18c0 5-3.500 8-9 8s-9-3-9-8zM9 7.500c0-1.500 1-1.500 1-3M14 7.500c0-1.500 1-1.500 1-3"/></svg><b>Eat</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h12M15 11h6v4h-6zM16.500 11V7M18 11V7M19.500 11V7"/></svg><b>Brush teeth</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10a6 6 0 0112 0v10zM9.500 4.500V3h5v1.500M6 14h12M10 14v2.500h4V14"/></svg><b>Bag and shoes</b></button></li></ol>
+    <ol><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2.300 2.500-4 2.500S9 6 8 4z"/></svg><b>Get dressed</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18c0 5-3.500 8-9 8s-9-3-9-8zM9 7.500c0-1.500 1-1.500 1-3M14 7.500c0-1.500 1-1.500 1-3"/></svg><b>Eat</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12h19a1.500 1.500 0 0 1 0 3h-19a1.500 1.500 0 0 1 0-3zM15 12V7.500M18 12V7.500M21 12V7.500M14.500 7.500h7" transform="rotate(-45 12 12) translate(0 .5)"/></svg><b>Brush teeth</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10a6 6 0 0112 0v10zM9.500 4.500V3h5v1.500M6 14h12M10 14v2.500h4V14"/></svg><b>Bag and shoes</b></button></li></ol>
     <p class="sh-done" aria-live="polite">Tap each step when it is&nbsp;done</p>
     <dl><div><dt>Say</dt><dd>&ldquo;Clothes first, then breakfast.&rdquo; <span lang="ms">&ldquo;Pakai baju dulu, lepas tu sarapan.&rdquo;</span></dd></div><div><dt>Tip</dt><dd>Put the clothes and bag out the night&nbsp;before.</dd></div></dl>
    </div><div class="sheet" role="tabpanel" id="sheet-long" aria-labelledby="tab-long" hidden>
@@ -253,14 +254,15 @@ dialog.bk[open]{animation:bkin .25s ease-out}
 
 <section class="adv" id="advisory"><div class="wrap" id="home-support">
  <div class="adv-top"><h2>Home, school and therapy all saying different&nbsp;things?</h2>
- <p class="lead"><b>Private Family Advisory.</b> One adviser helps everyone work on the same 3 goals, 90 days at a&nbsp;time.</p><p class="which">Just one hard moment? Start with the Pathway&nbsp;Starter.</p></div>
+ <p class="lead"><b>Private Family Advisory.</b> For 3 months, I write the plan and guide you, your home teacher and your therapists on the same 3&nbsp;goals.</p><p class="which">Just one hard moment? Start with the Pathway&nbsp;Starter.</p></div>
  <ol class="tl">
-  <li><em>Week 1</em><h3>We find the&nbsp;pattern</h3><p>Your Family Pattern Review shows when and where the hard moments happen. In the Klang Valley, I can visit your&nbsp;home.</p></li>
-  <li><em>Week 2</em><h3>You get the&nbsp;roadmap</h3><p>Your 90&#8209;Day Home Roadmap: 3 goals, simple steps for everyone at home, and a tick&nbsp;sheet.</p></li>
-  <li><em>Every month, 3&nbsp;times</em><h3>We adjust it&nbsp;together</h3><p>45 minutes with me, then one written update for your therapist and school, with your&nbsp;permission.</p></li>
+  <li><em>Week 1</em><h3>We find the&nbsp;pattern</h3><p>Your Family Pattern Review shows when and where the hard moments happen, on one page. In the Klang Valley, I can visit your&nbsp;home.</p></li>
+  <li><em>Week 2</em><h3>You get the&nbsp;roadmap</h3><p>Your 90&#8209;Day Home Roadmap: 3 goals, simple steps for everyone at home, a picture sheet for each goal, and a tick&nbsp;sheet. I go through it with your home teacher&nbsp;too.</p></li>
+  <li><em>Every month, 3&nbsp;times</em><h3>We adjust it&nbsp;together</h3><p>45 minutes with me, then one written update for your home teacher, therapist and school, with your&nbsp;permission.</p></li>
   <li><em>Day 90</em><h3>We see what&nbsp;changed</h3><p>I invite school and therapy to your Quarterly Team&nbsp;Review.</p></li>
  </ol>
- <p class="also">Send me a WhatsApp between sessions. I answer within 24 hours. Not for emergencies. I can also introduce you to therapists and teachers I&nbsp;trust.</p>
+ <p class="also"><b>Keep the teacher and therapists you have.</b> You pay them directly. My fee is separate. Still looking? I can introduce you to people I&nbsp;trust.</p>
+ <p class="also">Send me a WhatsApp between sessions. I answer within 24 hours. Not for&nbsp;emergencies.</p>
  <div class="adv-end">
   <div><p class="price">From RM4,800 <span>per 90&nbsp;days</span></p></div>
   <p class="promise"><b>My promise:</b> if none of your 3 goals has moved on your tick sheet by Day 90, I advise your family for the next month at no&nbsp;fee.</p>
@@ -269,7 +271,7 @@ dialog.bk[open]{animation:bkin .25s ease-out}
  </div>
 </div></section>
 
-<section class="faq" id="faq"><div class="wrap"><h2>Questions</h2><div><details><summary>What does it&nbsp;cost?</summary><p>The Private Family Advisory starts from RM4,800 per 90&nbsp;days. You can pay in full, or in 2 parts. Other fees are shared in your consultation. Not sure which one fits? We work it out&nbsp;together. Nothing is paid that day, and you never have to decide that&nbsp;day.</p></details><details><summary>We already have a therapist or&nbsp;centre</summary><p>Good. I work with them. A centre leads centre hours. I help you carry the same goals into home and&nbsp;school.</p></details><details><summary>How much of my time does it&nbsp;take?</summary><p>Plan on 10 to 15 minutes a day with your&nbsp;child.</p></details><details><summary>Does my child need a&nbsp;diagnosis?</summary><p>No. You can request a consultation while you&nbsp;wait.</p></details><details><summary>My partner isn't sure&nbsp;yet</summary><p>Bring your partner to the consultation, so you both hear the same&nbsp;thing.</p></details><details><summary>What about sleep, eating or toileting&nbsp;worries?</summary><p>I help with routines at home. If there is a medical, feeding or sleep concern, we bring in your doctor or occupational therapist&nbsp;first.</p></details><details><summary>Is it online and&nbsp;private?</summary><p>Yes. We meet online, anywhere in Malaysia. In the Klang Valley, the Advisory can include a home&nbsp;visit. What you share stays confidential. I only update your child's therapist or teacher with your&nbsp;permission.</p></details></div></div></section>
+<section class="faq" id="faq"><div class="wrap"><h2>Questions</h2><div><details><summary>What does it&nbsp;cost?</summary><p>The Private Family Advisory starts from RM4,800 per 90&nbsp;days. You can pay in full, or in 2 parts. It covers my work only. You pay your home teacher and therapists&nbsp;directly. Other fees are shared in your consultation. Not sure which one fits? We work it out&nbsp;together. Nothing is paid that day, and you never have to decide that&nbsp;day.</p></details><details><summary>We already have a therapist or&nbsp;centre</summary><p>Good. I work with them. A centre leads centre hours. I help you carry the same goals into home and&nbsp;school.</p></details><details><summary>How much of my time does it&nbsp;take?</summary><p>Plan on 10 to 15 minutes a day with your&nbsp;child.</p></details><details><summary>Does my child need a&nbsp;diagnosis?</summary><p>No. You can request a consultation while you&nbsp;wait.</p></details><details><summary>My partner isn't sure&nbsp;yet</summary><p>Bring your partner to the consultation, so you both hear the same&nbsp;thing.</p></details><details><summary>What about sleep, eating or toileting&nbsp;worries?</summary><p>I help with routines at home. If there is a medical, feeding or sleep concern, we bring in your doctor or occupational therapist&nbsp;first.</p></details><details><summary>Is it online and&nbsp;private?</summary><p>Yes. We meet online, anywhere in Malaysia. In the Klang Valley, the Advisory can include a home&nbsp;visit. What you share stays confidential. I only update your child's therapist or teacher with your&nbsp;permission.</p></details></div></div></section>
 
 <section class="end" id="contact"><div class="wrap">
  <h2>Tell me about one hard&nbsp;moment</h2>
