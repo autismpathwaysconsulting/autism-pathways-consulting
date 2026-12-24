@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 REDIRECTS = {
-    "guide": "/big-reactions-quick-check",
+    "guide": "/big-reactions-quick-check#get-the-check",
     "toolkit": "https://www.etsy.com/listing/4590236884/autism-parent-pattern-finder-toolkit-big",
     "apply": "/#advisory",
     "calm": "https://calm.autismpathwaysconsulting.com",
@@ -21,7 +21,7 @@ class LinksPage(unittest.TestCase):
 
     def test_buttons_in_order(self):
         hrefs = re.findall(r'<a class="card[^"]*" href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["https://cal.com/autismpathwaysconsulting/first-step-call"])
+        self.assertEqual(hrefs, ["https://cal.com/autismpathwaysconsulting/first-step-call", "/go/guide"])
 
     def test_no_prices_on_the_page(self):
         self.assertIsNone(re.search(r"RM ?\d|S\$ ?\d|USD ?\d", self.html))
@@ -49,6 +49,10 @@ class LinksPage(unittest.TestCase):
                 self.assertIn(f'url={destination}"', page)
                 self.assertIn('content="noindex,nofollow"', page)
                 self.assertIn(f"/go/{name}\n  Cache-Control", headers)
+
+    def test_booking_page_never_says_coaching(self):
+        page = (ROOT / "go" / "first-step-call.html").read_text(encoding="utf-8")
+        self.assertNotIn("coaching", page.lower())
 
 
 if __name__ == "__main__":
