@@ -42,7 +42,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(min-width:900px){.hb-short{display:none}}
 /* first screen */
 .hero{padding:0;background:var(--night);color:#fff}
-.pic img{width:100%;height:clamp(176px,24svh,300px);object-fit:cover;object-position:60% 0}
+.pic img{width:100%;height:clamp(176px,24svh,300px);object-fit:cover;object-position:50% 20%}
 .htxt{padding:24px 24px 32px}
 .hero h1{color:#fff;font-size:30px;line-height:1.12}
 .hero p{margin-top:16px;color:#E4ECEC}
@@ -56,6 +56,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .mo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 16px}
 .mo-tabs button{position:relative;overflow:hidden;border:0;border-radius:16px;padding:0;background:#fff;color:var(--night);font:500 15px/1.2 var(--sans);cursor:pointer;text-align:left;display:flex;align-items:center;min-height:72px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
 .mo-tabs img{flex:none;width:56px;height:72px;object-fit:cover;object-position:50% 40%}
+.mo-tabs [aria-controls="sheet-long"] img{object-position:38% 0}
 .mo-tabs span{padding:8px 16px}
 @media(max-width:359px){.mo-tabs img{width:40px}.mo-tabs span{padding:8px;letter-spacing:-.02em}}
 .mo-tabs [aria-selected=true]{background:var(--night);color:#fff}
@@ -125,7 +126,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(min-width:900px){.adv-top{max-width:900px}.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:64px 0 40px}.tl li:not(:last-child)::after{left:0;top:7px;width:calc(100% + 32px);height:2px}.tl.wait li::after{transform:scaleX(0)}.tl li{padding:36px 0 0}.tl li::before{top:0}.adv-end{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:16px;align-items:start}.lim{margin:0;grid-column:1}.promise{margin:0;grid-row:1/4;grid-column:2;font-size:22px;line-height:1.45}.price{font-size:40px}.adv-end .btn{width:auto;justify-self:start}}
 /* one day */
 .one .wrap>div{margin-top:32px}.one p{margin-top:16px}
-.one img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+.one img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 24%}
 @media(min-width:900px){.one .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.one .wrap>div{margin:0}.one p{font-size:22px}}
 /* questions */
 .faq{background:#fff}
@@ -187,7 +188,7 @@ dialog.bk[open]{animation:bkin .25s ease-out}
 </div></header>
 <main id="top">
 <section class="hero" aria-label="Introduction">
- <div class="pic"><img src="/e/assets/hero-mum-son.webp" alt="A mother and her son sitting close together at home" fetchpriority="high" width="1400" height="1043"></div>
+ <div class="pic"><picture><source media="(max-width:899px)" srcset="/e/assets/t-bed.webp" width="800" height="533"><img src="/e/assets/hero-mum-son.webp" alt="A mother and her son close together at home" fetchpriority="high" width="1400" height="1043"></picture></div>
  <div class="htxt">
   <h1>Your child is in therapy. Home still feels hard some&nbsp;days?</h1>
   <p>For parents of autistic children aged 5&nbsp;to&nbsp;18. Tell me one hard moment in a complimentary 15&#8209;minute talk. Leave with one step to&nbsp;try.</p>
@@ -199,7 +200,7 @@ dialog.bk[open]{animation:bkin .25s ease-out}
 <section class="mo" id="moments"><div class="wrap">
  <h2>Which moment is&nbsp;hardest?</h2>
  <p class="sub">Tap one. See what a page for your home could look&nbsp;like.</p>
- <div class="mo-tabs" role="tablist" aria-label="Hard moments"><button type="button" role="tab" id="tab-out" aria-controls="sheet-out" aria-selected="false" tabindex="-1"><img src="/e/assets/s-shop.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Going out</span></button><button type="button" role="tab" id="tab-school" aria-controls="sheet-school" aria-selected="true" tabindex="0"><img src="/e/assets/i-bag.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>School mornings</span></button><button type="button" role="tab" id="tab-long" aria-controls="sheet-long" aria-selected="false" tabindex="-1"><img src="/e/assets/call-dad-son.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Long afternoons</span></button><button type="button" role="tab" id="tab-big" aria-controls="sheet-big" aria-selected="false" tabindex="-1"><img src="/e/assets/t-bed.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Big reactions</span></button></div>
+ <div class="mo-tabs" role="tablist" aria-label="Hard moments"><button type="button" role="tab" id="tab-out" aria-controls="sheet-out" aria-selected="false" tabindex="-1"><img src="/e/assets/s-shop.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Going out</span></button><button type="button" role="tab" id="tab-school" aria-controls="sheet-school" aria-selected="true" tabindex="0"><img src="/e/assets/i-bag.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>School mornings</span></button><button type="button" role="tab" id="tab-long" aria-controls="sheet-long" aria-selected="false" tabindex="-1"><img src="/e/assets/call-dad-son.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Long afternoons</span></button><button type="button" role="tab" id="tab-big" aria-controls="sheet-big" aria-selected="false" tabindex="-1"><img src="/e/assets/t-meltdown.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><span>Big reactions</span></button></div>
  <div class="mo-row">
   <div class="mo-sheets"><div class="sheet" role="tabpanel" id="sheet-out" aria-labelledby="tab-out" hidden>
     <p class="sh-tag">Sample. Not a real&nbsp;family.</p>
