@@ -60,15 +60,16 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .mo-tabs span{padding:8px 16px}
 @media(max-width:359px){.mo-tabs img{width:40px}.mo-tabs span{padding:8px;letter-spacing:-.02em}}
 .mo-tabs [aria-selected=true]{background:var(--night);color:#fff}
-.sheet{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(15,59,66,.08),0 12px 32px -12px rgba(15,59,66,.25)}
+.sheet{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(15,59,66,.12)}
 .sheet:not([hidden]){animation:sheet .35s ease-out}
 @keyframes sheet{from{opacity:.3;transform:translateY(10px)}}
 .sh-tag{font-size:15px;color:var(--clay);font-weight:500}
 .sheet h3{font-size:var(--lg);margin:8px 0 16px}
-.sheet ol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.st{width:100%;height:100%;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;border:2px solid var(--night);border-radius:14px;background:#fff;color:var(--night);font:500 18px/1.2 var(--sans);cursor:pointer;transition:background .2s,transform .15s}
-.st b{font-weight:500}.st:active{transform:scale(.97)}
-.st[aria-pressed=true]{background:var(--gold)}
+.sheet ol{border-top:1px solid var(--line)}.sheet li{border-bottom:1px solid var(--line)}
+.st{width:100%;min-height:64px;display:flex;align-items:center;gap:16px;padding:8px 0;border:0;background:none;color:var(--night);font:500 18px/1.2 var(--sans);cursor:pointer;text-align:left}
+.st::after{content:"";flex:none;margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--night)}
+.st b{font-weight:500}
+.st[aria-pressed=true]::after{border-color:var(--night);background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat}
 .sh-done{margin:16px 0;font-size:15px;color:var(--soft);text-align:center}
 .sheet dl{border-top:1px solid var(--line)}
 .sheet dl div{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -79,13 +80,13 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .mo-offer ul{margin-top:24px}.mo-offer li{padding:16px 0;border-top:1px solid var(--line);font-weight:500}
 .mo-offer .btn{margin-top:16px;width:100%}
 .mo-offer p b{font-weight:500;color:var(--clay)}
-@media(min-width:900px){.mo-tabs{grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 24px}.mo-tabs button{display:block;font-size:18px}.mo-tabs span{display:flex;align-items:center;min-height:52px}.mo-tabs img{width:100%;height:170px}.mo-row{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:center}.mo-offer{margin:0}.sheet{padding:32px}.sheet ol{grid-template-columns:repeat(4,1fr)}.st{min-height:148px}}
+@media(min-width:900px){.mo-tabs{grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 24px}.mo-tabs button{display:block;font-size:18px}.mo-tabs span{display:flex;align-items:center;min-height:52px}.mo-tabs img{width:100%;height:170px}.mo-row{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:center}.mo-offer{margin:0}.sheet{padding:32px}}
 /* stories */
-.story{background:#fff}
+.meet{background:#fff}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:24px}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;scroll-snap-align:start;padding-right:8px}
-.sl h3{font:500 18px/1.4 var(--sans);letter-spacing:0;color:var(--clay)}
+.sl h3{font:500 18px/1.4 var(--sans);letter-spacing:0;color:var(--clay);margin-bottom:12px}
 .sl-q{font:400 22px/1.4 var(--serif);color:var(--night);margin:8px 0 24px;max-width:34ch;text-wrap:pretty}
 .sl-chg b{font-weight:500;display:block;color:var(--clay);font-size:15px}
 .sl-who{margin-top:16px;font-size:15px;color:var(--soft);max-width:52ch}
@@ -224,7 +225,7 @@ dialog.bk[open]{animation:bkin .25s ease-out}
     <p class="sh-tag">Sample. Not a real&nbsp;family.</p>
     <h3>When it is already big</h3>
     <ol><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4zM9 10.500h6"/></svg><b>Say less</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12H3M5.500 9.500L3 12l2.500 2.500M16 12h5M18.500 9.500L21 12l-2.500 2.500"/><circle cx="12" cy="8.500" r="1.800"/><path d="M12 11v5M12 16l-1.500 4M12 16l1.500 4"/></svg><b>Give space</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/></svg><b>Wait close by</b></button></li><li><button type="button" class="st" aria-pressed="false"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 013-3h8a3 3 0 013 3v3M3 13a2 2 0 014 0v2h10v-2a2 2 0 014 0v5H3zM6 18v2M18 18v2"/></svg><b>Quiet seat</b></button></li></ol>
-    <p class="sh-done" aria-live="polite">Keep this page on your phone</p>
+    <p class="sh-done" aria-live="polite">Tap each step when it is&nbsp;done</p>
     <dl><div><dt>Say</dt><dd>&ldquo;It's okay. Mum is here.&rdquo; <span lang="ms">&ldquo;Tak apa. Mak ada di sini.&rdquo;</span></dd></div><div><dt>Tip</dt><dd>Teach nothing now. Talk about it later, when everyone is&nbsp;calm.</dd></div></dl>
    </div></div>
   <div class="mo-offer">
@@ -236,8 +237,6 @@ dialog.bk[open]{animation:bkin .25s ease-out}
  </div>
 </div></section>
 
-<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="sl"><h3>After 4 online&nbsp;sessions</h3><blockquote class="sl-q">&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an&nbsp;hour.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> Space to calm down, and naming his&nbsp;feelings</p><p class="sl-who">Mother of a school-age boy, Malaysia, 2026. Parent-reported, shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="sl"><h3>Less time getting him to&nbsp;classes</h3><blockquote class="sl-q">&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to&nbsp;classes.&rdquo;</blockquote><p class="sl-chg"><b>What helped</b> One routine the whole family&nbsp;followed</p><p class="sl-who">Mother of a primary school boy, Malaysia, August 2026. Shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="sl"><h3>Years, not weeks. Told by&nbsp;CJ</h3><p class="sl-q">One boy didn't speak when we started. Over the years, he found more ways to tell us what he&nbsp;needed.</p><p class="sl-chg"><b>What helped</b> Stories, phonics and short videos, alongside his speech&nbsp;therapist</p><p class="sl-who">Told by CJ, with the family's permission. I don't promise&nbsp;speech.</p></article></div></div><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div></div></div></section>
-
 <section class="meet" id="about"><div class="wrap">
  <img src="/e/assets/cj-halfbody.webp" alt="CJ Lim, founder of Autism Pathways Consulting" width="900" height="1351" loading="lazy" decoding="async">
  <div><h2>Meet CJ&nbsp;Lim</h2>
@@ -246,6 +245,8 @@ dialog.bk[open]{animation:bkin .25s ease-out}
   <p class="cred">MA Special and Inclusive Education<br>Hanen certified<br>Klang Valley and&nbsp;online</p>
   <figure class="pq"><blockquote>&ldquo;We really appreciate you being a good teacher to our&nbsp;sons.&rdquo;</blockquote><figcaption>Parents of a student CJ taught,&nbsp;2020</figcaption></figure></div>
 </div></section>
+
+<section class="story" id="reviews"><div class="wrap"><h2>Stories from families I&nbsp;work&nbsp;with</h2><div class="car" role="region" aria-roledescription="carousel" aria-label="Family stories"><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="car-dots"><button type="button" aria-label="Story 1" aria-current="true"></button><button type="button" aria-label="Story 2"></button><button type="button" aria-label="Story 3"></button></div><button type="button" class="car-next" aria-label="Next story"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="car-track" tabindex="0"><div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="sl"><blockquote class="sl-q">&ldquo;The meltdowns improved a lot too. Reduced to about 30 minutes instead of an&nbsp;hour.&rdquo;</blockquote><h3 class="sl-t">After 4 online&nbsp;sessions</h3><p class="sl-chg"><b>What helped</b> Space to calm down, and naming his&nbsp;feelings</p><p class="sl-who">Mother of a school-age boy, Malaysia, 2026. Parent-reported, shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="sl"><blockquote class="sl-q">&ldquo;After having a structured outline of what he has to do, he is more accepting of his routine, and it takes less time to get him to do something, especially going to&nbsp;classes.&rdquo;</blockquote><h3 class="sl-t">Less time getting him to&nbsp;classes</h3><p class="sl-chg"><b>What helped</b> One routine the whole family&nbsp;followed</p><p class="sl-who">Mother of a primary school boy, Malaysia, August 2026. Shared with her&nbsp;permission.</p></article></div><div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="sl"><p class="sl-q">One boy didn't speak when we started. Over the years, he found more ways to tell us what he&nbsp;needed.</p><h3 class="sl-t">Years, not weeks. Told by&nbsp;CJ</h3><p class="sl-chg"><b>What helped</b> Stories, phonics and short videos, alongside his speech&nbsp;therapist</p><p class="sl-who">Told by CJ, with the family's permission. I don't promise&nbsp;speech.</p></article></div></div></div></div></section>
 
 <section class="one"><div class="wrap">
  <img src="/e/assets/prog-floor.webp" alt="An older sister helps her little brother on the floor at home" width="800" height="1198" loading="lazy" decoding="async">
