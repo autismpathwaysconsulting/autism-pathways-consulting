@@ -21,7 +21,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn("Hanen certified", home)
         self.assertIn("I have worked alongside autistic children and families since 2016, beginning as an intern.", about)
         self.assertIn("Since 2016, beginning as an intern", about)
-        self.assertIn("Today I work with parents, centres and schools in Malaysia, Singapore and internationally.", about)
+        self.assertIn("I have worked with parents, centres and schools in Malaysia, Singapore and internationally.", about)
         for page in (home, about):
             self.assertNotRegex(page, r"(?i)over\s+(?:10|ten)\s+years|10\+\s+years")
         self.assertIn("<h1>Meet CJ Lim</h1><p class=\"about-lead\">Autism educator and founder of APC.</p>", about)
