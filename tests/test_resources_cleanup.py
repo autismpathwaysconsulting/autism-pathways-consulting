@@ -44,7 +44,7 @@ class ResourcesCleanup(unittest.TestCase):
 
     def test_teacher_talk_keeps_hanen_wording(self):
         source=(ROOT/'teacher-talk.html').read_text()
-        for text in ['<!-- Hanen wording to be approved by The Hanen Centre -->','Teacher Talk™ Training A','Encouraging Language Development in Early Childhood Settings','This does not qualify participants as Hanen-certified providers.','The fee includes the Hanen Teacher Talk Workbooks Set (three workbooks covering Trainings A, B and C), so you will not need to buy materials if you continue to Trainings B and C.','<!-- Replace with Brevo Teacher Talk form when ready -->','id="teacher-talk-form"','Three 2.5-hour live online sessions.','Up to 24 educators per cohort','Join the next intake']:
+        for text in ['<!-- Hanen wording to be approved by The Hanen Centre -->','Teacher Talk™ Training A','Encouraging Language Development in Early Childhood Settings','This does not qualify participants as Hanen-certified providers.','The fee includes the Hanen Teacher Talk Workbooks Set (three workbooks covering Trainings A, B and C), so you will not need to buy materials if you continue to Trainings B and C.','Three 2.5-hour live online sessions.','Up to 24 educators per cohort','Teacher Talk is paused']:
             self.assertIn(text,source)
         self.assertIn('https://www.hanen.org/programs/teacher-talk',source)
         self.assertNotRegex(source,r'href="[^"]*(?:/pay|checkout)')

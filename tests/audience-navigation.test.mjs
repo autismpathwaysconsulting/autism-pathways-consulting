@@ -74,8 +74,8 @@ test('all shared public headers provide native disclosures and both audience rou
     const text=await readFile(new URL('../'+path,import.meta.url),'utf8');
     if (!text.includes('class="apc-shell-nav"')) continue;
     const nav=text.match(/<nav class="apc-shell-nav"[\s\S]*?<\/nav>/)[0];
-    for (const route of ['/#home-support','/blog','/about','/schools','/#contact']) assert.ok(nav.includes(`href="${route}"`),path+route);
-    assert.ok(text.includes('<a class="apc-shell-start" href="/go/first-step-call"'),path);
+    for (const route of ['/blog','/about','/schools','/#faq']) assert.ok(nav.includes(`href="${route}"`),path+route);
+    assert.ok(text.includes('<a class="apc-shell-start" href="/big-reactions-quick-check"'),path);
     // The footer keeps every audience page reachable even though the menu is shorter.
     for (const route of ['/','/teacher-talk','/resources']) assert.ok(text.includes(`href="${route}"`),path+route);
     assert.ok(text.includes('/apc-navigation.js?v='),path);
