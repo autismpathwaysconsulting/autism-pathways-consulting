@@ -31,8 +31,9 @@ await page.keyboard.press('Enter');
 assert.equal(await page.evaluate(()=>location.hash),'#main-content');
 assert.equal(await page.locator('footer nav').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
 // The old parents page was retired on 24 Dec 2026 and sends visitors to the home page.
-await page.goto('http://localhost:8899/parents');await page.waitForURL('http://localhost:8899/');assert.equal(await page.locator('#home-support').count(),1);
-await page.goto('http://localhost:8899/schools');await page.locator('#sf-name').fill('QA Educator');await page.locator('#sf-school').fill('QA School');await page.locator('#school-training-form button[type=submit]').click();await page.locator('#sf-success').waitFor({state:'visible'});assert.match(await page.locator('#school-whatsapp-link').getAttribute('href'),/^https:\/\/wa.me\/601172998168\?text=/);await page.locator('#sf-name').fill('Changed');assert.equal(await page.locator('#sf-success').isVisible(),false);
+await page.goto('http://localhost:8899/parents');await page.waitForURL('http://localhost:8899/');assert.match(await page.locator('.hero').first().textContent(),/not taking new families/);
+// Services paused (CJ, 1 Jan 2027): no enquiry form on the training pages, and each says so. Restore the form journey from 395bd6d when they reopen.
+for(const route of ['schools','teacher-talk']){await page.goto('http://localhost:8899/'+route);assert.equal(await page.locator('main form').count(),0);assert.match(await page.locator('main').textContent(),/isn't taking training bookings right now/);}
 const denied=await page.request.get('http://localhost:8899/content-os/programmes/follow-up',{maxRedirects:0});assert.equal(denied.status(),302);
 await require('../resources-browser.cjs')(page,output);
 assert.deepEqual(errors,[]);await browser.close();console.log('Site sync responsive and enquiry checks passed');})().catch(e=>{console.error(e);process.exit(1);});
