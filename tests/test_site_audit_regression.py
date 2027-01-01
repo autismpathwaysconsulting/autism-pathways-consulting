@@ -21,7 +21,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn("Hanen certified", home)
         self.assertIn("I have worked alongside autistic children and families since 2016, beginning as an intern.", about)
         self.assertIn("Since 2016, beginning as an intern", about)
-        self.assertIn("Today I work with parents, centres and schools in Malaysia, Singapore and internationally.", about)
+        self.assertIn("I have worked with parents, centres and schools in Malaysia, Singapore and internationally.", about)
         for page in (home, about):
             self.assertNotRegex(page, r"(?i)over\s+(?:10|ten)\s+years|10\+\s+years")
         self.assertIn("<h1>Meet CJ Lim</h1><p class=\"about-lead\">Autism educator and founder of APC.</p>", about)
@@ -34,9 +34,9 @@ class SiteAuditRegression(unittest.TestCase):
         closing = read("blog.html").split('id="apply-an-idea"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("coming soon", closing)
         self.assertNotIn("calm.autismpathwaysconsulting.com", closing)
-        self.assertIn('<a class="audience-primary" href="/go/first-step-call">Book a free call</a>', closing)
+        self.assertIn('<a class="audience-primary" href="/big-reactions-quick-check">Get the free Quick Check</a>', closing)
         self.assertEqual(closing.count('class="audience-primary"'), 1)
-        self.assertIn("Leave with one step to try. Get it in writing within 24 hours.", closing)
+        self.assertIn("isn't taking new families right now", closing)
 
     def test_quick_check_publication_copy(self):
         landing = read("big-reactions-quick-check.html")
@@ -50,7 +50,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn("To type, download the PDF, open it in a PDF reader, then save a copy.", thanks)
         self.assertNotIn("See the Pattern Session (optional)", thanks)
         self.assertNotIn("Pattern Session", thanks)  # hidden until the 15 Feb 2027 review
-        self.assertIn('<a href="/go/first-step-call">Book a free 15-minute call</a>', thanks)
+        self.assertIn('<a href="/blog">See the free parent guides</a>', thanks)
         self.assertNotRegex(thanks, r"(?i)interest test|founding live session")
         self.assertIn("Keep your notes private unless you choose to share them.", thanks)
         self.assertNotIn("Browse more APC parent resources", thanks)
@@ -59,7 +59,7 @@ class SiteAuditRegression(unittest.TestCase):
         self.assertIn('.quick-thanks .quick-wrap{max-width:680px}', thanks)
 
     def test_retired_course_pages_redirect(self):
-        for page, target in (("connect/index.html", "/"), ("course-waitlist.html", "/#advisory"), ("services.html", "/"), ("parents.html", "/")):
+        for page, target in (("connect/index.html", "/"), ("course-waitlist.html", "/"), ("services.html", "/"), ("parents.html", "/")):
             with self.subTest(page=page):
                 source = read(page)
                 self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}">', source)

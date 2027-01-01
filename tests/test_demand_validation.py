@@ -5,12 +5,12 @@ import unittest
 R=Path(__file__).resolve().parents[1]
 PAY='CJ confirms fit and availability first, then sends payment details privately. Malaysia: bank transfer or DuitNow QR. Other countries: from your own Wise account or by international bank transfer.'
 class DemandValidationTests(unittest.TestCase):
- def test_home_is_call_first(self):
-  # Homepage Option E (CJ, 18 Dec 2026): every button goes to the private consultation on Cal.com
+ def test_home_is_paused(self):
+  # Services paused (CJ, 1 Jan 2027): every button goes to the free Quick Check
   s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
-  self.assertIn('Request a private&nbsp;consultation',hero)
+  self.assertIn('Get the free Quick&nbsp;Check',hero)
   hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
-  self.assertEqual(hrefs,{'https://cal.com/autismpathwaysconsulting/first-step-call','/big-reactions-quick-check','/privacy','/terms','/cancellation-policy'})
+  self.assertEqual(hrefs,{'/big-reactions-quick-check','/privacy','/terms','/cancellation-policy'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
   for page in ['index.html','pay/index.html','terms.html']:
@@ -27,7 +27,7 @@ class DemandValidationTests(unittest.TestCase):
   for page in ['pay/index.html','terms.html','index.html']:
    for price in ['RM1,797','RM4,997','RM7,997','RM4,998','RM7,998','SGD 1,800']:self.assertNotIn(price,(R/page).read_text())
  def test_retired_routes_redirect_without_forms(self):
-  for page,target in [('start.html','/'),('programmes.html','/'),('services.html','/'),('parents.html','/'),('course-waitlist.html','/#advisory'),('connect/index.html','/')]:
+  for page,target in [('start.html','/'),('programmes.html','/'),('services.html','/'),('parents.html','/'),('course-waitlist.html','/'),('connect/index.html','/')]:
    s=(R/page).read_text()
    self.assertIn('http-equiv="refresh" content="0; url='+target+'"',s)
    for text in ['<form','<iframe','checkout','sibforms.com']:self.assertNotIn(text,s)

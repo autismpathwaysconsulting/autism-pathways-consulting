@@ -63,7 +63,8 @@ class CurrentOffers(unittest.TestCase):
                     self.assertEqual(slug, "first-step-call")
 
     def test_payment_line_sits_beside_booking(self):
-        for name in ["schools.html", "teacher-talk.html", "pay/index.html"]:
+        # Training enquiries are paused (CJ, 1 Jan 2027), so only the payment page keeps the line
+        for name in ["pay/index.html"]:
             with self.subTest(page=name):
                 self.assertIn(PAYMENT_LINE, re.sub(r"\s+", " ", self.pages[name]))
 
@@ -78,16 +79,25 @@ class CurrentOffers(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertNotRegex(self.pages[name], r"(?:RM|S\$|SGD|USD) ?\d|\$\d")
 
-    def test_the_call_promise_is_the_same_everywhere(self):
-        for name in ["links.html", "resources.html", "about.html", "blog.html", "meltdowns.html", "booking-confirmed-call.html"]:
+    def test_services_are_paused_everywhere(self):
+        # CJ, 1 Jan 2027: services paused. No page may send a parent or school to a call, quote or intake.
+        for name, html in self.pages.items():
             with self.subTest(page=name):
-                self.assertIn("Leave with one step to try. Get it in writing within 24 hours.", self.pages[name])
+                self.assertNotRegex(html, r'href="(?:https://cal\.com|/go/first-step-call|/go/quote|/#advisory|/#home-support)')
+                self.assertNotRegex(html, r"Book a free|Request a private|Ask for a training quote")
+        for name in ["index.html", "links.html", "go/first-step-call.html", "thank-you/index.html"]:
+            with self.subTest(page=name):
+                self.assertIn("I'm not taking new families right", (ROOT / name).read_text(encoding="utf-8"))
+        for name in ["schools.html", "teacher-talk.html"]:
+            with self.subTest(page=name):
+                self.assertIn("CJ isn't taking training bookings right now", self.pages[name])
+                self.assertNotIn("<form", self.pages[name])
 
-    def test_free_call_is_the_header_call_to_action(self):
+    def test_quick_check_is_the_header_call_to_action(self):
         for name, html in self.pages.items():
             if 'class="apc-shell-start"' in html:
                 with self.subTest(page=name):
-                    self.assertRegex(html, r'<a class="apc-shell-start" href="/go/first-step-call"><span class="apc-cta-long">Book a free call</span><span class="apc-cta-short">Free call</span></a>')
+                    self.assertRegex(html, r'<a class="apc-shell-start" href="/big-reactions-quick-check"><span class="apc-cta-long">Get the free Quick Check</span><span class="apc-cta-short">Quick Check</span></a>')
 
 
 if __name__ == "__main__":

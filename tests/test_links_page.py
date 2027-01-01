@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REDIRECTS = {
     "guide": "/big-reactions-quick-check#get-the-check",
     "toolkit": "https://www.etsy.com/listing/4590236884/autism-parent-pattern-finder-toolkit-big",
-    "apply": "/#advisory",
+    "apply": "/",
     "calm": "https://calm.autismpathwaysconsulting.com",
 }
 
@@ -21,14 +21,14 @@ class LinksPage(unittest.TestCase):
 
     def test_buttons_in_order(self):
         hrefs = re.findall(r'<a class="card[^"]*" href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["https://cal.com/autismpathwaysconsulting/first-step-call", "/go/guide"])
+        self.assertEqual(hrefs, ["/go/guide"])  # services paused, 1 Jan 2027
 
     def test_no_prices_on_the_page(self):
         self.assertIsNone(re.search(r"RM ?\d|S\$ ?\d|USD ?\d", self.html))
 
-    def test_the_free_call_is_the_main_card_with_no_pill(self):
+    def test_the_quick_check_is_the_main_card_with_no_pill(self):
         self.assertEqual(self.html.count('<a class="card main"'), 1)
-        self.assertIn('<a class="card main" href="https://cal.com/autismpathwaysconsulting/first-step-call">', self.html)
+        self.assertIn('<a class="card main" href="/go/guide">', self.html)
         self.assertNotIn('class="tag"', self.html)
 
     def test_scope_and_company_lines(self):

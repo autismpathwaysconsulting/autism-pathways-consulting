@@ -9,10 +9,12 @@ class SchoolBookingHandoffTests(unittest.TestCase):
         self.assertIn('Opening this page alone does not confirm a booking', call)
         self.assertNotIn('<h1>Your First Step Call is confirmed', call)
 
-    def test_school_explains_fit_payment_and_written_confirmation(self):
+    def test_school_says_training_is_paused(self):
         school = (ROOT / 'schools.html').read_text()
-        self.assertIn('CJ confirms fit and availability first, then sends payment details privately. Malaysia: bank transfer or DuitNow QR. Other countries: from your own Wise account or by international bank transfer.', school)
-        self.assertIn('CJ confirms your training date in writing.', school)
+        # Training bookings are paused (CJ, 1 Jan 2027): no quote steps, and the page says so
+        self.assertIn("CJ isn't taking training bookings right now, and there is no reopening date yet.", school)
+        self.assertNotIn('Ask for a quote', school)
+        self.assertNotIn('APC-School-Training-Overview.pdf', school)
         # No prices on the site; schools ask for a quote (CJ, 11 Nov 2026)
         self.assertNotIn('class="school-price"', school)
         self.assertNotIn('About the training scope', school)
