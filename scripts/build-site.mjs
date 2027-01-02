@@ -190,6 +190,8 @@ export const PUBLIC_FILES = Object.freeze([
   "mealtimes.html",
   "meltdowns.html",
   "puberty.html",
+  "guide-picture-cards-480.webp",
+  "guide-picture-cards-960.webp",
   "new-class.html",
   "mornings.html",
   "pay.html",

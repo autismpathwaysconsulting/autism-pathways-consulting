@@ -5478,3 +5478,4 @@ html.apc-site-snap {
 /* Smallest readable text: labels, dates, breadcrumbs and notes at 15px (3 Jan 2027) */
 body.apc-v2 .article-reviewed,body.apc-v2 .article-reviewed time,body.apc-v2 .school-breadcrumb,body.apc-v2 .school-breadcrumb *,body.apc-v2 .school-image-story span,body.apc-v2 .legal-kicker,body.apc-v2 .privacy-note,body.apc-v2 .privacy-note a,body.apc-v2 .free-kicker,body.apc-v2 .preview-label,body.apc-v2 .apc-concept-note{font-size:15px}
 body.apc-v2.apc-article-page .article-author span,body.apc-v2.apc-article-page .article-author div,body.apc-v2.apc-article-page .article-toc strong,body.apc-v2.apc-article-page .article-toc li,body.apc-v2.apc-article-page .article-toc a{font-size:15px}
+body.apc-v2 .article-reviewed,body.apc-v2 .article-reviewed time,body.apc-v2 .legal-kicker,body.apc-v2.apc-article-page .article-cta-links a,body.apc-v2.apc-article-page .article-sources p{font-size:15px!important}
