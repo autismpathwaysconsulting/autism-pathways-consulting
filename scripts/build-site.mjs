@@ -189,6 +189,8 @@ export const PUBLIC_FILES = Object.freeze([
   "index.html",
   "mealtimes.html",
   "meltdowns.html",
+  "puberty.html",
+  "new-class.html",
   "mornings.html",
   "pay.html",
   "privacy.html",

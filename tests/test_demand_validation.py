@@ -9,7 +9,7 @@ class DemandValidationTests(unittest.TestCase):
   # Services paused (CJ, 1 Jan 2027): every button goes to the free Quick Check
   s=(R/'index.html').read_text();hero=s.split('class="hero')[1].split('</section>')[0]
   self.assertIn('Get the free Quick&nbsp;Check',hero)
-  hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h}
+  hrefs={h for h in re.findall(r'href="([^"#][^"]*)"',s) if 'fonts.g' not in h and h!='https://autismpathwaysconsulting.com/'}  # canonical tag, not a link
   self.assertEqual(hrefs,{'/big-reactions-quick-check','/privacy','/terms','/cancellation-policy'})
   for text in ['RM1,797','S$997','USD 697','RM57','RM350','RM1,800','One-Concern','founding live session']:self.assertNotIn(text,s)
  def test_no_retired_twelve_week_offer(self):
