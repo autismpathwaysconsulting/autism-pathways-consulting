@@ -81,5 +81,5 @@ test('all shared public headers provide native disclosures and both audience rou
     assert.ok(text.includes('/apc-navigation.js?v='),path);
     assert.ok(text.includes('/apc-navigation.css?v='),path); count++;
   }
-  assert.equal(count,27); // homepage (Option E) has its own header; /parents is a redirect
+  assert.equal(count,29); // homepage (Option E) has its own header; /parents is a redirect
 });
